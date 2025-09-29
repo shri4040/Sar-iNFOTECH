@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Update Job</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+	<script src="https://cdn.ckeditor.com/4.16.0/standard/ckeditor.js"></script>
+	<style>
+		body {
+			background-color: #f8f9fa;
+		}
+
+		.container {
+			max-width: 800px;
+		}
+
+		.card {
+			border-radius: 15px;
+			background: linear-gradient(135deg, #ffffff, #f3f3f3);
+			box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+		}
+
+		h2 {
+			color: #007bff;
+		}
+
+		.btn-primary {
+			background-color: #007bff;
+			border: none;
+			padding: 10px 20px;
+			font-size: 18px;
+			border-radius: 8px;
+			transition: all 0.3s ease;
+		}
+
+		.btn-primary:hover {
+			background-color: #0056b3;
+		}
+
+		.back-button {
+			display: inline-flex;
+			align-items: center;
+			padding: 7px 34px;
+			border: 2px solid #00C382;
+			border-radius: 999px;
+			color: #00C382;
+			font-family: sans-serif;
+			font-size: 18px;
+			text-decoration: none;
+			transition: background 0.3s, color 0.3s;
+
+		}
+
+		.back-button .arrow {
+			font-size: 20px;
+			margin-right: 8px;
+		}
+
+		.back-button:hover {
+			background-color: #00C382;
+			color: white;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container mt-5">
+		<a href="javascript:history.back()" class="back-button">
+			<span class="arrow">&#x276E;</span> Back
+		</a>
+		<div class="card shadow-lg p-4">
+			<h2 class="mb-4 text-center">Update Job</h2>
+			<form id="jobForm">
+
+				<div class="mb-3">
+					<label for="company_name" class="form-label">Company Name:</label>
+					<input type="text" id="company_name" name="company_name" class="form-control" readonly>
+				</div>
+
+				<div class="mb-3">
+					<label for="job_title" class="form-label">Job Title:</label>
+					<input type="text" id="job_title" name="job_title" class="form-control" required>
+				</div>
+
+				<div class="mb-3">
+					<label for="job_responsibility" class="form-label">Job Responsibility:</label>
+					<textarea id="job_responsibility" name="job_responsibility" class="form-control"></textarea>
+				</div>
+
+				<div class="mb-3">
+					<label for="salary_package" class="form-label">Salary Package:</label>
+					<input type="text" id="salary_package" name="salary_package" class="form-control" required>
+				</div>
+
+				<div class="mb-3">
+					<label for="job_description" class="form-label">Job Description (use bullet points):</label>
+					<textarea id="job_description" name="job_description" class="form-control"></textarea>
+				</div>
+
+				<div class="mb-3">
+					<label for="work_location" class="form-label">Work Location:</label>
+					<input type="text" id="work_location" name="work_location" class="form-control" required>
+				</div>
+
+				<div class="mb-3">
+					<label for="skills_required" class="form-label">Skills Required:</label>
+					<input type="text" id="skills_required" name="skills_required" class="form-control" required>
+				</div>
+
+				<div class="mb-3">
+					<label for="experience_required" class="form-label">Experience Required:</label>
+					<input type="text" id="experience_required" name="experience_required" class="form-control"
+						required>
+				</div>
+
+				<div class="mb-3">
+					<label for="job_type" class="form-label">Job Type:</label>
+					<select id="job_type" name="job_type" class="form-select">
+						<option value="PART_TIME">Part Time</option>
+						<option value="FULL_TIME">Full Time</option>
+						<option value="CONTRACT_HIRING">Contract Hiring</option>
+
+					</select>
+				</div>
+
+				<div class="mb-3">
+					<label for="industry" class="form-label">Industry:</label>
+					<select id="industry" name="industry" class="form-select" style="width: 100%;">
+					</select>
+				</div>
+
+				<div class="mb-3" hidden>
+					<label for="job_status" class="form-label">Job Status:</label>
+					<select id="job_status" name="job_status" class="form-select">
+						<option value="PENDING" selected>Pending</option>
+					</select>
+				</div>
+
+				<div class="mb-3">
+					<label for="special_instruction" class="form-label">Special Instructions:</label>
+					<textarea id="special_instruction" name="special_instruction" class="form-control"></textarea>
+				</div>
+
+				<div class="text-center">
+					<button type="submit" class="btn btn-primary" id="submitBtn">Save</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			let token = sessionStorage.getItem("token");
+			const urlParams = new URLSearchParams(window.location.search);
+			let jobId = sessionStorage.getItem("editJobId") || urlParams.get("jobId");
+			// Ensure token is available
+			if (!token) {
+				alert("You are not logged in. Please log in first.");
+				window.location.href = "/dashboard.html"; // Redirect to login page
+				return;
+			}
+
+			// Debug: Decode token (if valid)
+			try {
+				const decodedToken = JSON.parse(atob(token.split('.')[1]));
+				console.log("Decoded Token:", decodedToken);
+				console.log("Token Expiry:", new Date(decodedToken.exp * 1000));
+
+				// Check if token is expired
+				if (decodedToken.exp * 1000 < Date.now()) {
+					alert("Session expired. Please log in again.");
+					sessionStorage.removeItem("token");
+					window.location.href = "/dashboard.html"; // Redirect to login page
+					return;
+				}
+			} catch (error) {
+				console.error("Invalid token format:", error);
+				alert("Authentication error. Please log in again.");
+				sessionStorage.removeItem("token");
+				window.location.href = "/dashboard.html";
+				return;
+			}
+
+			fetch('/api/jobs/industries')
+				.then(response => response.json())
+				.then(data => {
+					const industrySelect = document.getElementById('industry');
+					data.forEach(industry => {
+						let option = document.createElement("option");
+						option.value = industry;
+						option.text = industry.replace(/_/g, ' '); // Replace underscores with spaces for readability
+						industrySelect.appendChild(option);
+					});
+
+					// Initialize Select2 for a searchable dropdown
+					$('#industry').select2();
+				})
+				.catch(error => console.error('Error loading industries:', error));
+
+
+			// Initialize CKEditor for rich text fields
+			if (window.CKEDITOR) {
+				CKEDITOR.replace('job_description', {
+					enterMode: CKEDITOR.ENTER_BR,
+					shiftEnterMode: CKEDITOR.ENTER_P,
+					toolbar: [['Bold', 'Italic', '-', 'NumberedList', 'BulletedList', '-', 'Outdent', 'Indent']]
+				});
+				CKEDITOR.replace('job_responsibility');
+				CKEDITOR.replace('special_instruction');
+			} else {
+				console.error("CKEditor not loaded.");
+			}
+
+
+
+
+			if (jobId) {
+				fetch(`/api/jobs/${jobId}`, {
+					headers: {
+						"Authorization": `Bearer ${token}`
+					}
+				})
+					.then(response => response.json())
+					.then(data => {
+						document.getElementById("company_name").value = data.company.companyName;
+						document.getElementById("job_title").value = data.jobTitle;
+						document.getElementById("salary_package").value = data.salaryPackage;
+						document.getElementById("work_location").value = data.workLocation;
+						document.getElementById("skills_required").value = data.skillsRequired;
+						document.getElementById("experience_required").value = data.experienceRequired;
+						document.getElementById("job_type").value = data.jobType;
+						document.getElementById("job_status").value = data.jobStatus;
+						// CKEditor fields
+						CKEDITOR.instances.job_responsibility?.setData(data.jobResponsibility || "");
+						CKEDITOR.instances.job_description?.setData(data.jobDescription || "");
+						CKEDITOR.instances.special_instruction?.setData(data.specialInstructions || "");
+					})
+					.catch(err => {
+						console.error("Failed to load job data:", err);
+						alert("Failed to fetch job details for editing.");
+					});
+			}
+
+
+
+			// Handle job submission
+			document.getElementById("jobForm").addEventListener("submit", function (event) {
+				event.preventDefault(); // Prevent default form submission
+
+				const companyName = document.getElementById("company_name").value.trim();
+				const industry = document.getElementById("industry").value.trim(); // Get selected industry
+
+				// Validate required fields
+				if (!companyName) {
+					alert("Please enter a company name.");
+					return;
+				}
+
+				if (!industry) {
+					alert("Please select an industry.");
+					return;
+				}
+
+
+				const formData = {
+					jobTitle: document.getElementById("job_title").value.trim(),
+					jobResponsibility: CKEDITOR.instances.job_responsibility?.getData().trim() || "",
+					salaryPackage: document.getElementById("salary_package").value.trim(),
+					jobDescription: CKEDITOR.instances.job_description?.getData().trim() || "",
+					workLocation: document.getElementById("work_location").value.trim(),
+					skillsRequired: document.getElementById("skills_required").value.trim(),
+					experienceRequired: document.getElementById("experience_required").value.trim(),
+					jobType: document.getElementById("job_type").value,
+					jobStatus: document.getElementById("job_status").value,
+					specialInstructions: CKEDITOR.instances.special_instruction?.getData().trim() || "",
+					industry: industry
+
+				};
+
+				console.log("Submitting Job:", formData);
+				console.log("Sending request with token:", token);
+
+
+				let url;
+				let method;
+
+				if (jobId) {
+					url = `/api/jobs/${jobId}`;
+					method = "PUT";
+				} else {
+					alert("Job doesn't exist.");
+					window.location.href = "/company_jobs.html"; // or wherever your job list is
+					return;
+				}
+
+
+				fetch(url, {
+					method: method,
+					headers: {
+						"Authorization": `Bearer ${token}`,
+						"Content-Type": "application/json"
+					},
+					body: JSON.stringify(formData)
+				})
+					.then(response => {
+						if (response.ok) {
+							return response.json();
+						} else if (response.status === 403) {
+							throw new Error("Unauthorized: Please log in again.");
+						} else {
+							throw new Error("Failed to update job");
+						}
+					})
+					.then(data => {
+						alert("Job Updated successfully!");
+						document.getElementById("jobForm").reset();
+						CKEDITOR.instances.job_description?.setData("");
+						CKEDITOR.instances.special_instruction?.setData("");
+						CKEDITOR.instances.job_responsibility?.setData("");
+						window.location.href = "/employer_dashboard.html";
+
+					})
+					.catch(error => {
+						console.error("Error:", error);
+						alert(error.message);
+					});
+			});
+		});
+
+	</script>
+
+
+</body>
+
+</html>

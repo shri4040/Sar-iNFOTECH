@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Employer's Profile</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<style>
+		body {
+			background-color: #f8f9fa;
+		}
+
+		.profile-container {
+			max-width: 627px;
+			margin: 50px auto;
+			padding: 30px;
+			background: white;
+			border-radius: 10px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+		}
+
+		.btn-custom {
+			background: linear-gradient(45deg, #6a11cb, #2575fc);
+			border: none;
+			color: white;
+			transition: 0.3s ease-in-out;
+		}
+
+		.btn-custom:hover {
+			transform: scale(1.05);
+		}
+
+		.back-container {
+		  margin: 20px; /* space around the button */
+		  
+		}
+
+		.back-button {
+		  display: inline-flex;
+		  align-items: center;
+		  padding: 7px 34px;
+		  border: 2px solid #00C382;
+		  border-radius: 999px;
+		  color: #00C382;
+		  font-family: sans-serif;
+		  font-size: 18px;
+		  text-decoration: none;
+		  transition: background 0.3s, color 0.3s;
+		  
+		}
+
+		.back-button .arrow {
+		  font-size: 20px;
+		  margin-right: 8px;
+		}
+
+		.back-button:hover {
+		  background-color: #00C382;
+		  color: white;
+		}
+		
+		
+	</style>
+</head>
+
+<body>
+
+	<div class="container">
+		<div class="back-container">
+		  <a href="javascript:history.back()" class="back-button">
+		    <span class="arrow">&#x276E;</span> Back
+		  </a>
+		</div>
+		<div class="profile-container">
+			<h2 class="text-center mb-4">Employer's Profile</h2>
+
+			<!-- Editable Fields -->
+			<div class="mb-3">
+				<label class="form-label"><strong>Name:</strong></label>
+				<div class="input-group">
+					<input type="text" id="fullName" class="form-control" disabled>
+
+				</div>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label"><strong>Email:</strong></label>
+				<div class="input-group">
+					<input type="email" id="userEmail" class="form-control" disabled>
+
+				</div>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label"><strong>Username:</strong></label>
+				<input type="text" id="username" class="form-control" disabled>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label"><strong>Contact:</strong></label>
+				<div class="input-group">
+					<input type="text" id="contact" class="form-control" disabled>
+				</div>
+			</div>
+			<div class="mb-3">
+				<label class="form-label"><strong>Company Name:</strong></label>
+				<div class="input-group">
+					<input type="text" id="companyName" class="form-control" disabled>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<script>
+		// ✅ Fetch JWT from sessionStorage
+		const getToken = () => sessionStorage.getItem("token");
+
+		// ✅ Parse JWT helper
+		function parseJwt(token) {
+			const base64Url = token.split('.')[1];
+			const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+			const jsonPayload = decodeURIComponent(atob(base64).split('').map(function (c) {
+				return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+			}).join(''));
+			return JSON.parse(jsonPayload);
+		}
+
+		// ✅ Handle API responses
+		const handleResponse = async (response) => {
+			if (!response.ok) {
+				if (response.status === 401 || response.status === 403) {
+					alert("Session expired. Please log in again.");
+					sessionStorage.removeItem("token");
+					window.location.href = "user_dashboard.html";
+				}
+				throw await response.json();
+			}
+			return response.json();
+		};
+
+		document.addEventListener("DOMContentLoaded", async () => {
+			const token = getToken();
+
+			if (token) {
+				const decoded = parseJwt(token);
+				const userId = decoded.id; // ✅ always the UUID you want
+
+				console.log("Extracted userId from token:", userId);
+
+				if (userId) {
+					sessionStorage.setItem("userId", userId); // optional, just in case
+					await fetchUserProfile();
+				} else {
+					console.error("userId not found in token.");
+				}
+			} else {
+				console.error("Token not found in sessionStorage.");
+			}
+		});
+
+		async function fetchUserProfile() {
+			try {
+				const data = await fetch("/api/employer/employer-profile", {
+					method: "GET",
+					headers: {"Authorization": `Bearer ${getToken()}`}
+				}).then(handleResponse);
+
+				document.querySelector("#fullName").value = data.name;
+				document.querySelector("#userEmail").value = data.email;
+				document.querySelector("#username").value = data.username;
+				document.querySelector("#contact").value = data.contactNumber;
+				document.querySelector("#companyName").value = data.company.companyName;
+
+
+			} catch (error) {
+				console.error("Fetch Profile Error:", error);
+			}
+		}
+	</script>
+
+
+
+
+
+</body>
+
+</html>

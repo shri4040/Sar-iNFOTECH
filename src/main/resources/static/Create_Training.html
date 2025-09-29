@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Create Course</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+	<script src="https://cdn.ckeditor.com/4.16.0/standard/ckeditor.js"></script>
+	<style>
+		body {
+			background-color: #f8f9fa;
+		}
+
+		.container {
+			max-width: 800px;
+		}
+
+		.card {
+			border-radius: 15px;
+			background: linear-gradient(135deg, #ffffff, #f3f3f3);
+			box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+		}
+
+		h2 {
+			color: #007bff;
+		}
+
+		.btn-primary {
+			background-color: #007bff;
+			border: none;
+			padding: 10px 20px;
+			font-size: 18px;
+			border-radius: 8px;
+			transition: all 0.3s ease;
+		}
+
+		.btn-primary:hover {
+			background-color: #0056b3;
+		}
+
+		.back-button {
+			display: inline-flex;
+			align-items: center;
+			padding: 7px 34px;
+			border: 2px solid #00C382;
+			border-radius: 999px;
+			color: #00C382;
+			font-family: sans-serif;
+			font-size: 18px;
+			text-decoration: none;
+			transition: background 0.3s, color 0.3s;
+			margin-left: -166px;
+		}
+
+		.back-button .arrow {
+			font-size: 20px;
+			margin-right: 8px;
+		}
+
+		.back-button:hover {
+			background-color: #00C382;
+			color: white;
+		}
+	</style>
+
+	<style>
+		.no-scroll {
+			overflow: hidden;
+			height: 100vh;
+		}
+
+		#imageUploadSection {
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			background-color: white;
+			padding: 20px;
+			border-radius: 10px;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+			display: flex;
+			gap: 10px;
+			flex-direction: column;
+			width: 380px;
+			text-align: center;
+			z-index: 1000;
+			opacity: 0;
+			visibility: hidden;
+			transition: opacity 0.3s ease-in-out, visibility 0.3s;
+
+		}
+
+		/* Smooth fade-in effect */
+		#imageUploadSection.show {
+			opacity: 1;
+			visibility: visible;
+		}
+
+		label {
+			font-size: 16px;
+			margin-bottom: 10px;
+			color: #333;
+		}
+
+		input[type="file"] {
+			padding: 10px;
+			border: 1px solid #ddd;
+			border-radius: 5px;
+			cursor: pointer;
+			background-color: #fafafa;
+			transition: background-color 0.3s;
+		}
+
+		input[type="file"]:hover {
+			background-color: #f0f0f0;
+		}
+
+		#uploadImageButton {
+			background-color: #4CAF50;
+			color: white;
+			padding: 10px 20px;
+			border: none;
+			border-radius: 5px;
+			margin-top: 20px;
+			cursor: pointer;
+			font-size: 16px;
+			transition: background-color 0.3s;
+		}
+
+		#uploadImageButton:hover {
+			background-color: #45a049;
+		}
+
+		.close-btn {
+			position: absolute;
+			top: -13px;
+			right: -13px;
+			border: none;
+			font-size: 18px;
+			font-weight: bold;
+			cursor: pointer;
+			color: #fafafa;
+			background: red;
+			padding: 5px 10px;
+			border-radius: 50%;
+			width: 32px;
+			height: 32px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			transition: background-color 0.3s;
+		}
+
+		.close-btn:hover {
+			background-color: darkred;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container mt-5">
+		<a href="javascript:history.back()" class="back-button">
+			<span class="arrow">&#x276E;</span> Back
+		</a>
+		<div class="card shadow-lg p-4">
+			<h2 class="mb-4 text-center">Create Course</h2>
+			<form id="courseForm">
+				<div class="mb-3">
+					<label for="course_name" class="form-label">Course Name:</label>
+					<input type="text" id="course_name" name="course_name" class="form-control" required>
+				</div>
+
+				<div class="mb-3">
+					<label for="start_date" class="form-label">Start Date:</label>
+					<input type="date" id="start_date" name="start_date" class="form-control" required>
+				</div>
+
+				<div class="mb-3">
+					<label for="end_date" class="form-label">End Date:</label>
+					<input type="date" id="end_date" name="end_date" class="form-control" required>
+				</div>
+
+				<div class="mb-3">
+					<label for="start_time" class="form-label">Start Time (Slot):</label>
+					<div class="d-flex">
+						<input type="time" id="start_time" name="start_time" class="form-control me-2" required>
+						<select id="start_ampm" class="form-select" required>
+							<option value="AM">AM</option>
+							<option value="PM">PM</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="mb-3">
+					<label for="end_time" class="form-label">End Time (Slot):</label>
+					<div class="d-flex">
+						<input type="time" id="end_time" name="end_time" class="form-control me-2" required>
+						<select id="end_ampm" class="form-select" required>
+							<option value="AM">AM</option>
+							<option value="PM">PM</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="mb-3">
+					<label for="mode_of_conduct" class="form-label">Mode of Conduct:</label>
+					<select id="mode_of_conduct" name="mode_of_conduct" class="form-select" required>
+						<option value="ONLINE">Online</option>
+						<option value="OFFLINE">Offline</option>
+						<option value="HYBRID">Hybrid</option>
+					</select>
+				</div>
+
+				<div class="mb-3">
+					<label for="courseContent" class="form-label">Course Content:</label>
+					<textarea id="courseContent" name="courseContent" class="form-control"
+						placeholder="Description"></textarea>
+				</div>
+
+				<div class="mb-3">
+					<label for="includes" class="form-label">Includes:</label>
+					<textarea id="includes" name="includes" class="form-control"
+						placeholder="e.g. Study materials, live sessions"></textarea>
+				</div>
+
+				<div class="mb-3">
+					<label for="cost" class="form-label">Course Cost :</label>
+					<input type="text" id="cost" name="cost" class="form-control" required>
+				</div>
+
+				<button type="button" id="uploadImageButton" onclick="openImageUploadSection()">Upload Image</button>
+
+				<div id="imageUploadSection">
+					<button class="close-btn" onclick="closeImageUploadSection()">×</button>
+					<div id="imageUploadForm" enctype="multipart/form-data">
+						<label for="image">Upload Your Image (JPG, PNG, JPEG Only):</label>
+						<input type="file" id="image" name="image" accept="image/png, image/jpeg" required>
+						<button type="button" id="submitImageUploadBtn">Upload Image</button>
+					</div>
+				</div>
+
+
+				<div class="text-center">
+					<button type="submit" class="btn btn-primary">Submit</button>
+				</div>
+
+
+
+		</form>
+	</div>
+
+	<script>
+		// Image upload modal functions
+		function openImageUploadSection() {
+			document.getElementById("imageUploadSection").classList.add("show");
+			document.body.classList.add("no-scroll");
+		}
+
+		function closeImageUploadSection() {
+			document.getElementById("imageUploadSection").classList.remove("show");
+			document.body.classList.remove("no-scroll");
+		}
+
+		document.addEventListener("DOMContentLoaded", function () {
+			// Global variable to store the selected image
+			let selectedImageFile = null;
+
+			let token = sessionStorage.getItem("token");
+
+			if (!token) {
+				alert("You are not logged in. Please log in first.");
+				window.location.href = "/dashboard.html";
+				return;
+			}
+
+			try {
+				const decodedToken = JSON.parse(atob(token.split('.')[1]));
+				console.log("Decoded Token:", decodedToken);
+				console.log("Token Expiry:", new Date(decodedToken.exp * 1000));
+
+				if (decodedToken.exp * 1000 < Date.now()) {
+					alert("Session expired. Please log in again.");
+					sessionStorage.removeItem("token");
+					window.location.href = "/dashboard.html";
+					return;
+				}
+			} catch (error) {
+				console.error("Invalid token format:", error);
+				alert("Authentication error. Please log in again.");
+				sessionStorage.removeItem("token");
+				window.location.href = "/dashboard.html";
+				return;
+			}
+
+			if (window.CKEDITOR) {
+				CKEDITOR.replace('courseContent');
+				CKEDITOR.replace('includes');
+			} else {
+				console.error("CKEditor not loaded.");
+			}
+
+			// Add event listener for the image upload button
+			document.getElementById("submitImageUploadBtn").addEventListener("click", function () {
+				selectedImageFile = document.getElementById("image").files[0];
+
+				if (!selectedImageFile) {
+					alert("Please select an image file.");
+					return;
+				}
+
+				// Show success message
+				alert("Image selected successfully: " + selectedImageFile.name);
+
+				// Close the modal
+				closeImageUploadSection();
+			});
+
+			document.getElementById("courseForm").addEventListener("submit", function (event) {
+				event.preventDefault();
+				const submitButton = document.querySelector("button[type='submit']");
+				submitButton.disabled = true; // Prevent multiple clicks
+
+				const courseName = document.getElementById("course_name").value.trim();
+				const startDate = document.getElementById("start_date").value;
+				const endDate = document.getElementById("end_date").value;
+				let startTime = document.getElementById("start_time").value;
+				let startAMPM = document.getElementById("start_ampm").value;
+				let endTime = document.getElementById("end_time").value;
+				let endAMPM = document.getElementById("end_ampm").value;
+				const modeOfConduct = document.getElementById("mode_of_conduct").value;
+				const courseContent = CKEDITOR.instances.courseContent?.getData().trim() || "";
+				const includes = CKEDITOR.instances.includes?.getData().trim() || "";
+				const cost = document.getElementById("cost").value.trim();
+
+				// Check if there's an image file selected in the input
+				if (!selectedImageFile && document.getElementById("image").files.length > 0) {
+					selectedImageFile = document.getElementById("image").files[0];
+				}
+
+				// Function to format time properly in 12-hour format
+				function formatTimeSlot(timeStr, ampm) {
+					// Parse the time string (format: HH:MM)
+					let [hours, minutes] = timeStr.split(':').map(num => parseInt(num, 10));
+
+					// Convert to 12-hour format
+					let displayHours = hours % 12;
+					if (displayHours === 0) displayHours = 12;
+
+					// Format minutes to always have 2 digits
+					const displayMinutes = minutes.toString().padStart(2, '0');
+
+					return `${displayHours}:${displayMinutes} ${ampm}`;
+				}
+
+				let formattedStart = formatTimeSlot(startTime, startAMPM);
+				let formattedEnd = formatTimeSlot(endTime, endAMPM);
+				let formattedSlot = `${formattedStart} - ${formattedEnd}`;
+
+				// 🛠 **Validation for Required Fields**
+				if (!courseName) {
+					alert("Please enter a course name.");
+					submitButton.disabled = false;
+					return;
+				}
+
+				// 🛠 **Validation for Dates**
+				if (new Date(startDate) > new Date(endDate)) {
+					alert("Start date cannot be after end date.");
+					submitButton.disabled = false;
+					return;
+				}
+
+				// For same-day courses, check the time properly
+				if (startDate === endDate) {
+					// Parse times and convert to comparable format
+					const [startHour, startMinute] = startTime.split(":");
+					const [endHour, endMinute] = endTime.split(":");
+
+					let startTimeValue = parseInt(startHour) * 60 + parseInt(startMinute);
+					let endTimeValue = parseInt(endHour) * 60 + parseInt(endMinute);
+
+					// Adjust for AM/PM if needed
+					if (startAMPM === "PM" && parseInt(startHour) < 12) startTimeValue += 12 * 60;
+					if (endAMPM === "PM" && parseInt(endHour) < 12) endTimeValue += 12 * 60;
+					if (startAMPM === "AM" && parseInt(startHour) === 12) startTimeValue -= 12 * 60;
+					if (endAMPM === "AM" && parseInt(endHour) === 12) endTimeValue -= 12 * 60;
+
+					if (startTimeValue >= endTimeValue) {
+						alert("End time must be after start time on the same day.");
+						submitButton.disabled = false;
+						return;
+					}
+				}
+
+				const formData = new FormData();
+				formData.append("courseName", courseName);
+				formData.append("startDate", startDate);
+				formData.append("endDate", endDate);
+				formData.append("slot", formattedSlot);
+				formData.append("modeOfConduct", modeOfConduct);
+				formData.append("courseContent", courseContent);
+				formData.append("includes", includes);
+				formData.append("cost", cost);
+
+				// Append image if provided
+				if (selectedImageFile) {
+					formData.append("image", selectedImageFile);
+				}
+
+				console.log("Submitting Course:", formData);
+
+				fetch("/api/courses/create", {
+					method: "POST",
+					headers: {
+						"Authorization": `Bearer ${token}`,
+					},
+					body: formData
+				})
+					.then(response => {
+						if (response.ok) {
+							return response.json();
+						} else if (response.status === 403) {
+							throw new Error("Unauthorized: Please log in again.");
+						} else {
+							throw new Error("Failed to create course");
+						}
+					})
+					.then(data => {
+						alert("Course created successfully!");
+						document.getElementById("courseForm").reset();
+						CKEDITOR.instances.courseContent?.setData("");
+						CKEDITOR.instances.includes?.setData("");
+						selectedImageFile = null; // Reset the selected image
+						window.location.href = "admin_dashboard.html";
+					})
+					.catch(error => {
+						console.error("Error:", error);
+						alert(error.message);
+					})
+					.finally(() => {
+						submitButton.disabled = false; // Re-enable button after completion
+					});
+			});
+		});
+	</script>
+</body>
+
+</html>

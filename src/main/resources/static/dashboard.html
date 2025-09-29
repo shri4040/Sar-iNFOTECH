@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+	<meta name="description" content="" />
+	<meta name="author" content="" />
+	<title>Dashboard</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+	<link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+	<link href="css/dashboard.css" rel="stylesheet" />
+	<link href="css/flex.css" rel="stylesheet" />
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+
+	<!-- jQuery and Bootstrap JS -->
+	<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+
+	<script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+	<style>
+		.slide-in {
+			transform: translateX(-100%);
+			opacity: 0;
+			transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+		}
+
+		.slide-in.active {
+			transform: translateX(0);
+			opacity: 1;
+		}
+	</style>
+	<style>
+		.login-button {
+			background-color: #ff5733;
+			color: white;
+			border: none;
+			padding: 6px 22px;
+			border-radius: 30px;
+			cursor: pointer;
+			font-size: 18px;
+			font-weight: bold;
+			transition: 0.3s ease;
+			box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+		}
+
+		/* Hover effect */
+		.login-button:hover {
+			background-color: #e04d2a;
+		}
+
+		/* Spacing from top and left */
+		.spaced-button {
+			margin-top: 16px;
+			/* Space from the top */
+			margin-left: 30px;
+			/* Space from the left */
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: Arial, sans-serif;
+		}
+
+		/* Navbar Styling */
+		.navbar {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			background-color: rgba(255, 255, 255, 0.1);
+			/* Transparent background */
+			padding: 8px 30px;
+			/* Reduced padding for smaller height */
+			backdrop-filter: blur(10px);
+			/* Optional: adds a blur effect */
+			-webkit-backdrop-filter: blur(10px);
+			/* For Safari support */
+		}
+
+		.toggle-password {
+			position: absolute;
+			right: 10px;
+			top: 51%;
+			transform: translateY(-50%);
+			cursor: pointer;
+			color: #888;
+		}
+
+		.logo {
+			padding: 0;
+			/* Remove padding around the logo */
+			margin: 0;
+			/* Remove any margin */
+		}
+
+		.logo img {
+			height: 50px;
+			/* Maintain logo image height */
+			width: auto;
+			/* Ensure width scales with height */
+		}
+
+		.navbar .logo a {
+			color: white;
+			font-size: 24px;
+			text-decoration: none;
+			font-weight: bold;
+		}
+
+		.nav-links {
+			list-style: none;
+			display: flex;
+		}
+
+		.nav-links li {
+			margin-left: 20px;
+		}
+
+		.nav-links li a {
+			color: white;
+			text-decoration: none;
+			font-size: 18px;
+		}
+
+		.nav-links li a:hover {
+			color: #ff5733;
+			/* Add hover effect */
+		}
+
+
+
+
+
+		/* Responsive Navbar for smaller screens */
+		@media (max-width: 768px) {
+			#loginBtn {
+				font-size: 16px;
+				/* Slightly smaller font for mobile */
+				padding: 6px 18px;
+				/* Smaller padding for compact button */
+				border-radius: 20px;
+				/* Reduce border radius for smaller screens */
+			}
+
+			.nav-links {
+				position: absolute;
+				top: 70px;
+				right: 0;
+				background-color: #333;
+				height: 100vh;
+				width: 200px;
+				flex-direction: column;
+				align-items: center;
+				display: none;
+			}
+
+			.nav-links li {
+				margin: 10px 0;
+			}
+
+			.nav-links.active {
+				display: flex;
+			}
+
+		}
+	</style>
+	<style>
+		/* Default styles (for larger screens) */
+		.hero-image-container {
+			width: 100%;
+			height: auto;
+		}
+
+		.banner-image-job {
+			width: 100%;
+			height: auto;
+			object-fit: cover;
+		}
+
+		/* Media query for tablets (max-width: 768px) */
+		@media only screen and (max-width: 768px) {
+			.hero-image-container {
+				width: 100%;
+				height: auto;
+			}
+
+			.banner-image-job {
+				width: 100%;
+				height: auto;
+				object-fit: cover;
+				/* Keeps the image proportionate */
+			}
+		}
+
+		/* Media query for small screens (max-width: 480px) */
+		@media only screen and (max-width: 480px) {
+			.hero-image-container {
+				width: 100%;
+				height: auto;
+				padding: 0;
+				/* Optional: Adjust padding for smaller screens */
+			}
+
+			.banner-image-job {
+				width: 100%;
+				height: auto;
+				object-fit: cover;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<nav class="navbar">
+		<a href="index.html" class="navbar-brand p-0">
+			<img src="images/logo.png" alt="Logo" style="height: 50px; width: auto;">
+		</a>
+
+		<!-- Push right -->
+		<div class="navbar-right">
+			<div class="employer-login">
+				<a href="#" class="employer-btn">
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+						stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+						class="btn-icon">
+						<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+						<circle cx="9" cy="7" r="4"></circle>
+						<path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+						<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+					</svg>
+					Login for Employer
+				</a>
+			</div>
+			<div class="user-login">
+				<button id="loginBtn" class="login-button spaced-button">Login</button>
+			</div>
+
+		</div>
+	</nav>
+
+	<style>
+		.navbar {
+			display: flex;
+			align-items: center;
+			padding: 10px 20px;
+			flex-wrap: wrap;
+			position: relative;
+		}
+
+		.navbar-brand {
+			flex-shrink: 0;
+		}
+
+		.navbar-center {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			margin-left: auto;
+			/* pushes center to the right after logo */
+		}
+
+		.user-login {
+			display: flex;
+			align-items: center;
+		}
+
+		.employer-login {
+			margin-right: 100px;
+			/* pushes it all the way to the far right */
+			display: flex;
+			align-items: center;
+			margin-top: -4px;
+		}
+
+		.employer-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 10px 18px;
+			background-color: white;
+			color: #333;
+			font-size: 14px;
+			font-weight: 600;
+			border-radius: 6px;
+			text-decoration: none;
+			border: 1px solid #e0e0e0;
+			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+			transition: all 0.2s ease;
+		}
+
+		.employer-btn:hover {
+			background-color: #f8f8f8;
+			border-color: #d0d0d0;
+			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+			transform: translateY(-1px);
+		}
+
+		.employer-btn:active {
+			transform: translateY(0);
+			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+		}
+
+		.btn-icon {
+			width: 16px;
+			height: 16px;
+			color: #555;
+		}
+
+		.spaced-button {
+			margin-left: 10px;
+		}
+
+		.text-link {
+			color: #007bff;
+			text-decoration: none;
+			font-weight: 500;
+			padding: 8px 12px;
+			border-radius: 6px;
+			transition: background 0.3s, color 0.3s;
+		}
+
+		.text-link:hover {
+			background-color: #f0f4ff;
+			color: #0056b3;
+		}
+
+		.login-button {
+			background-color: #007bff;
+			color: white;
+			border: none;
+			padding: 8px 16px;
+			border-radius: 6px;
+			cursor: pointer;
+			font-weight: 500;
+			transition: background 0.3s;
+		}
+
+		.login-button:hover {
+			background-color: #0056b3;
+		}
+	</style>
+
+
+
+	<div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel" data-interval="3000">
+
+		<ol class="carousel-indicators">
+			<li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+			<li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+			<li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+		</ol>
+		<div class="carousel-inner">
+			<div class="carousel-item active">
+				<img class="d-block w-100" src="images/findjob2.jpg" alt="First slide">
+			</div>
+			<div class="carousel-item">
+				<img class="d-block w-100" src="images/findjob3.png" alt="Second slide">
+			</div>
+			<div class="carousel-item">
+				<img class="d-block w-100" src="images/findjob.jpeg" alt="Third slide">
+			</div>
+		</div>
+		<a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+			<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+			<span class="sr-only">Previous</span>
+		</a>
+		<a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+			<span class="carousel-control-next-icon" aria-hidden="true"></span>
+			<span class="sr-only">Next</span>
+		</a>
+	</div>
+	<div class="carousel-item">
+		<img src="images/carousel-1.jpg" alt="Find Job">
+		<div class="carousel-caption d-none d-md-block">
+			<h5>Find your dream job</h5>
+			<p>just search the jobs below</p>
+		</div>
+	</div>
+
+
+	<script>
+		setInterval(() => {
+			let btn = document.getElementById("loginBtn");
+			btn.style.opacity = (btn.style.opacity === "0" || btn.style.opacity === "") ? "1" : "0";
+		}, 500); // Blinks every 500ms
+	</script>
+
+
+
+
+	<div id="layoutSidenav_content">
+		<main>
+			<div class="container-fluid px-4">
+				<div class="container-fluid px-4">
+					<div class="bg-gradient-to-b from-white-100 to-white flex justify-center items-center  h-[40vh]">
+						<div class="text-center slide-in" id="searchContainer">
+							<h1
+								class="text-5xl font-extrabold text-gray-600 transition-all duration-500 ease-in-out hover:scale-105">
+								Find your dream job now</h1>
+
+							<div
+								class="mt-5 flex items-center bg-white shadow-lg rounded-full p-3 w-full max-w-2xl mx-auto transition-all duration-300 ease-in-out hover:shadow-xl">
+								<span class="px-4 text-gray-500"><i class="fas fa-search"></i></span>
+
+								<input id="searchTitle" type="text" placeholder="Enter Job Title"
+									class="flex-grow bg-transparent outline-none text-gray-700 placeholder-gray-400 px-2 focus:placeholder-opacity-50">
+
+
+								<button id="searchButton" style="margin-left: 21.2rem;"
+									class="bg-blue-600 text-white px-6 py-2 rounded-full transition-all duration-300 ease-in-out hover:bg-blue-700 hover:scale-105">
+									Search
+								</button>
+							</div>
+							<p id="noJobsMessage" class="text-gray-500 mt-4 text-xl font-semibold"
+								style="display: none;">No jobs found</p>
+
+						</div>
+
+
+						<script>
+							document.addEventListener("DOMContentLoaded", function () {
+								document.getElementById("searchContainer")?.classList.add("active");
+								const searchButton = document.getElementById("searchButton");
+								const searchTitle = document.getElementById("searchTitle");
+								const noJobsMessage = document.getElementById("noJobsMessage");
+
+								// ✅ Moved outside so it's reusable
+								function performSearch() {
+									let title = searchTitle.value.trim().toLowerCase();
+									let found = false;
+
+									let jobCards = document.querySelectorAll(".job-container");
+
+									jobCards.forEach(jobCard => {
+										let jobTitle = jobCard.querySelector("h5").textContent.trim().toLowerCase();
+										let matchesTitle = !title || jobTitle.includes(title);
+
+										if (matchesTitle) {
+											jobCard.style.display = "block";
+											found = true;
+										} else {
+											jobCard.style.display = "none";
+										}
+									});
+
+									noJobsMessage.style.display = found ? "none" : "block";
+								}
+
+								// 🔍 Click search
+								searchButton.addEventListener("click", performSearch);
+
+								// 🔁 Live search
+								searchTitle.addEventListener("input", performSearch);
+
+								// ⌨️ Enter key search
+								searchTitle.addEventListener("keypress", function (e) {
+									if (e.key === "Enter") {
+										e.preventDefault();
+										performSearch();
+									}
+								});
+							});
+						</script>
+
+
+					</div>
+				</div>
+			</div>
+		</main>
+	</div>
+
+	<!-- Add the CSS styles and media queries -->
+	<style>
+		/* Default styles (for larger screens) */
+		#layoutSidenav_content {
+			transform: scale(1);
+			/* Normal scale */
+			transform-origin: top center;
+			/* Set the origin for scaling */
+		}
+
+		.search-bar-container {
+			width: 750px;
+			/* Default width for large screens */
+		}
+
+		/* Large screen search design (displayed by default) */
+		.large-screen-search {
+			display: flex;
+		}
+
+		/* New small screen search design (hidden by default) */
+		.small-screen-search {
+			display: none;
+		}
+
+		/* Media query for tablets and smaller devices (max-width: 768px) */
+		@media only screen and (max-width: 768px) {
+			#layoutSidenav_content {
+				transform: scale(0.9);
+				/* Scale down content by 10% */
+			}
+
+			.search-bar-container {
+				width: 90%;
+				/* Adjust width for smaller screens */
+			}
+
+			/* Hide the large screen design and show the new design */
+			.large-screen-search {
+				display: none;
+			}
+
+			.small-screen-search {
+				display: flex;
+				flex-direction: column;
+				/* Stack items vertically */
+			}
+
+			.small-screen-search input,
+			.small-screen-search select,
+			.small-screen-search button {
+				margin-top: 10px;
+				/* Add spacing between items */
+				width: 100%;
+				/* Full width for mobile view */
+			}
+
+			.small-screen-search button {
+				margin-left: 0;
+				/* Remove left margin */
+			}
+		}
+
+		/* Media query for very small devices (max-width: 480px) */
+		@media only screen and (max-width: 480px) {
+			#layoutSidenav_content {
+				transform: scale(0.8);
+				/* Scale down content by 20% */
+			}
+
+			.search-bar-container {
+				width: 100%;
+			}
+		}
+
+		/* Default font size for large screens */
+		.heading {
+			font-size: 3rem;
+			/* Equivalent to 5xl */
+		}
+
+		/* Media query for tablets and smaller devices (max-width: 768px) */
+		@media only screen and (max-width: 768px) {
+			.heading {
+				font-size: 1.5rem;
+				/* Slightly smaller for tablets */
+			}
+		}
+
+		/* Media query for very small devices (max-width: 480px) */
+		@media only screen and (max-width: 480px) {
+			.heading {
+				font-size: 1rem;
+				/* Much smaller for mobile phones */
+			}
+		}
+	</style>
+
+	<style>
+		/* Default styles (for larger screens) */
+		#carouselExampleIndicators {
+			max-height: 60vh;
+			/* Set maximum height to 60% of the viewport height */
+			overflow: hidden;
+			/* Hide overflow if images are too large */
+		}
+
+		.carousel-item img {
+			height: 60vh;
+			/* Set the height to 60% of the viewport height */
+			object-fit: cover;
+			/* Ensure images cover the available space without being distorted */
+		}
+
+		/* Media query for tablets and smaller devices (max-width: 768px) */
+		@media only screen and (max-width: 768px) {
+			#carouselExampleIndicators {
+				max-height: 50vh;
+				/* Adjust the max height for smaller screens */
+			}
+
+			.carousel-item img {
+				height: 50vh;
+				/* Adjust the height for smaller screens */
+			}
+		}
+
+		/* Media query for very small devices (max-width: 480px) */
+		@media only screen and (max-width: 480px) {
+			#carouselExampleIndicators {
+				max-height: 40vh;
+				/* Further reduce the max height for mobile devices */
+			}
+
+			.carousel-item img {
+				height: 40vh;
+				/* Further reduce the image height for mobile devices */
+			}
+		}
+	</style>
+
+
+
+	<div class="card mb-4" style="border: none !important;background: transparent !important;">
+
+
+		<!-- Job Container Wrapper -->
+		<div class="job-container-wrapper" id="all-jobs-container">
+			<!-- Job containers will be dynamically added here -->
+		</div>
+	</div>
+
+	<div class="popup">
+		<div class="popup-content">
+			<img src="/images/close.png" alt="Close" id="close" class="close">
+			<form id="loginForm" class="text-center">
+				<div class="text-center sarinfotech mb-4">
+					<h1 class="display-6 fw-bold"><span style="color:#FF0000">i</span>tjobsxpert</h1>
+				</div>
+
+				<!-- Email input -->
+				<div class="form-outline mb-4">
+					<input type="text" id="emailOrUsername" class="form-control" placeholder="Username or Email"
+						required />
+				</div>
+
+				<!-- Password input -->
+				<div class="form-outline mb-4 position-relative">
+					<input type="password" id="password" class="form-control" placeholder="Password" />
+					<span class="toggle-password" onclick="togglePassword('password')">👁️</span>
+				</div>
+
+				<!-- Role Dropdown -->
+				<div class="form-outline mb-4">
+					<select id="roleSelect" class="form-control" required>
+						<option value="" disabled selected>Select Role</option>
+						<option value="USER">User</option>
+						<option value="ADMIN">Admin</option>
+					</select>
+				</div>
+
+				<!-- Forgot password -->
+				<div class="text-end mb-4">
+					<a href="forgot_password.html" class="text-muted">Forgot password?</a>
+				</div>
+
+
+				<!-- Submit button -->
+				<div class="d-flex justify-content-center mb-4">
+					<button type="submit" class="btn btn-primary rounded-pill px-5 py-2">Log in</button>
+				</div>
+
+				<!-- Register section -->
+				<div class="text-center">
+					<p class="mb-3">Not a member? <a href="#" id="signup" class="text-primary">Register</a>
+					</p>
+					<p class="mb-2">or sign up with:</p>
+
+					<!-- Social buttons -->
+					<div class="d-flex justify-content-center">
+						<button type="button" class="btn btn-link btn-floating mx-1">
+							<i class="fab fa-facebook-f"></i>
+						</button>
+						<button type="button" class="btn btn-link btn-floating mx-1">
+							<i class="fab fa-google"></i>
+						</button>
+						<button type="button" class="btn btn-link btn-floating mx-1">
+							<i class="fab fa-twitter"></i>
+						</button>
+						<button type="button" class="btn btn-link btn-floating mx-1">
+							<i class="fab fa-github"></i>
+						</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+
+
+	<div class="popupsign">
+		<div class="popup-contentsign">
+			<img src="/images/close.png" alt="Close" id="closesign" class="closesign">
+
+			<form id="signupForm">
+
+				<div class="text-center sarinfotech mb-4">
+					<h1 class="display-6 fw-bold">   <span style="color:#FF0000">i</span>tjobsxpert</h1>
+				</div>
+				<!-- Full Name -->
+				<div class="form-outline mb-3">
+					<input type="text" id="registerName" class="form-control" placeholder="Full Name" required />
+					<div id="nameError" class="invalid-feedback" style="color: red;"></div>
+				</div>
+
+				<!-- Username -->
+				<div class="form-outline mb-3">
+					<input type="text" id="registerUsername" class="form-control" placeholder="Username" required />
+
+				</div>
+
+				<!-- Email -->
+				<div class="form-outline mb-3">
+					<input type="email" id="registerEmail" class="form-control" placeholder="Email" />
+					<!-- Error message container -->
+					<div id="emailError" class="invalid-feedback" style="color: red;"></div>
+				</div>
+
+				<!-- Contact Number -->
+				<div class="form-outline mb-3">
+					<input type="text" id="registerContact" class="form-control" placeholder="Contact Number"
+						required />
+
+				</div>
+
+				<!-- Gender Selection -->
+				<div class="form-outline mb-3">
+					<select id="registerGender" class="form-control" required>
+						<option value="" disabled selected>Select Gender</option>
+						<option value="Male">Male</option>
+						<option value="Female">Female</option>
+						<option value="Other">Other</option>
+					</select>
+				</div>
+
+				<!-- Date of Birth -->
+				<div class="form-outline mb-3">
+					<input type="text" id="registerDob" class="form-control" placeholder="Date Of Birth" required />
+					<label class="form-label" for="registerDob"></label>
+					<div id="dobError" class="invalid-feedback" style="color: red;"></div>
+				</div>
+
+				<!-- Password -->
+				<div class="form-outline mb-3">
+					<input type="password" id="registerPassword" placeholder="Password" class="form-control" required />
+					<span class="toggle-password" onclick="togglePassword('registerPassword')">👁️</span>
+					<div id="passwordError" class="invalid-feedback" style="color: red;"></div>
+				</div>
+
+				<!-- Repeat Password -->
+				<div class="form-outline mb-3">
+					<input type="password" id="registerRepeatPassword" placeholder="Repeat Password"
+						class="form-control" required />
+					<span class="toggle-password" onclick="togglePassword('registerRepeatPassword')">👁️</span>
+
+					<div id="repeatPasswordError" class="invalid-feedback" style="color: red;"></div>
+				</div>
+
+				<!-- Resume Upload -->
+				<div class="form-outline mb-3">
+				  <input type="file" id="resumeFile" name="resume" class="form-control" accept="application/pdf" required />
+				  <small class="form-text text-muted">Only PDF files allowed (Max: 2MB)</small>
+				</div>
+
+				<!-- Submit Button -->
+				<button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+			</form>
+		</div>
+	</div>
+
+	<div class="employer-popup">
+		<div class="employer-popup-content">
+			<img src="/images/close.png" alt="Close" id="employerclose" class="employerclose">
+			<form id="employerLoginForm" class="text-center">
+				<div class="text-center sarinfotech mb-4">
+					<h1 class="display-6 fw-bold"><span style="color:#FF0000">i</span>tjobsxpert</h1>
+				</div>
+
+				<!-- Email input -->
+				<div class="form-outline mb-4">
+					<input type="text" id="emailOrUsername1" class="form-control" placeholder="Username or Email"
+						required />
+				</div>
+
+				<!-- Password input -->
+				<div class="form-outline mb-4 position-relative">
+					<input type="password" id="password1" class="form-control" placeholder="Password" />
+					<span class="toggle-password" onclick="togglePassword('password1')">👁️</span>
+				</div>
+
+				<!-- Role Dropdown -->
+				<div class="form-outline mb-4" style="display:none;">
+					<select id="roleSelect1" class="form-control" required>
+						<option value="EMPLOYER" selected>Employer</option>
+					</select>
+				</div>
+
+				<!-- Forgot password -->
+				<div class="text-end mb-4">
+					<a href="forgot_password.html" class="text-muted">Forgot password?</a>
+				</div>
+
+
+				<!-- Submit button -->
+				<div class="d-flex justify-content-center mb-4">
+					<button type="submit" class="btn btn-primary rounded-pill px-5 py-2">Log in</button>
+				</div>
+
+				<!-- Register section -->
+				<div class="text-center">
+					<p class="mb-3">Not a member? <a href="#" id="employer-signup" class="text-primary">Register</a>
+					</p>
+					<p class="mb-2">or sign up with:</p>
+
+					<!-- Social buttons -->
+					<div class="d-flex justify-content-center">
+						<button type="button" class="btn btn-link btn-floating mx-1">
+							<i class="fab fa-facebook-f"></i>
+						</button>
+						<button type="button" class="btn btn-link btn-floating mx-1">
+							<i class="fab fa-google"></i>
+						</button>
+						<button type="button" class="btn btn-link btn-floating mx-1">
+							<i class="fab fa-twitter"></i>
+						</button>
+						<button type="button" class="btn btn-link btn-floating mx-1">
+							<i class="fab fa-github"></i>
+						</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<div class="employer-popup-sign">
+		<div class="employer-popup-contentsign">
+			<img src="/images/close.png" alt="Close" id="employer-closesign" class="employer-closesign">
+
+			<form id="employer-signupForm">
+				<div class="text-center sarinfotech mb-4">
+					<h1 class="display-6 fw-bold"><span style="color:#FF0000">i</span>tjobsxpert</h1>
+				</div>
+
+				<!-- Full Name -->
+				<div class="form-outline mb-3">
+					<input type="text" id="emp_registerName" class="form-control" placeholder="Full Name" required />
+					<div id="nameError" class="invalid-feedback" style="color: red;"></div>
+				</div>
+
+				<!-- Username -->
+				<div class="form-outline mb-3">
+					<input type="text" id="emp_registerUsername" class="form-control" placeholder="Username" required />
+				</div>
+
+				<!-- Email -->
+				<div class="form-outline mb-3">
+					<input type="email" id="emp_registerEmail" class="form-control" placeholder="Email" required />
+					<div id="emailError" class="invalid-feedback" style="color: red;"></div>
+				</div>
+
+				<!-- Contact Number -->
+				<div class="form-outline mb-3">
+					<input type="text" id="emp_registerContact" class="form-control" placeholder="Contact Number"
+						required />
+				</div>
+
+				<!-- Company Name -->
+				<div class="form-outline mb-3">
+					<input type="text" id="emp_registerCompany" class="form-control" placeholder="Company Name"
+						required />
+				</div>
+
+				<!-- Password -->
+				<div class="form-outline mb-3 position-relative">
+					<input type="password" id="emp_registerPassword" class="form-control" placeholder="Password"
+						required />
+					<span class="toggle-password" onclick="togglePassword('emp_registerPassword')">👁️</span>
+					<div id="passwordError" class="invalid-feedback" style="color: red;"></div>
+				</div>
+
+				<!-- Repeat Password -->
+				<div class="form-outline mb-3 position-relative">
+					<input type="password" id="emp_registerRepeatPassword" class="form-control"
+						placeholder="Repeat Password" required />
+					<span class="toggle-password" onclick="togglePassword('emp_registerRepeatPassword')">👁️</span>
+					<div id="repeatPasswordError" class="invalid-feedback" style="color: red;"></div>
+				</div>
+
+				<!-- Submit Button -->
+				<button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+			</form>
+		</div>
+	</div>
+
+	<script>
+
+		document.getElementById("employerclose").addEventListener("click", function () {
+			document.querySelector(".employer-popup").style.display = "none";
+			document.body.classList.remove("no-scroll"); // Enable scrolling
+
+		});
+	</script>
+
+	<script>
+		function togglePassword(fieldId) {
+			const field = document.getElementById(fieldId);
+			field.type = field.type === "password" ? "text" : "password";
+		}
+	</script>
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			const dobInput = document.getElementById("registerDob");
+
+			dobInput.addEventListener("focus", function () {
+				this.type = "date";
+			});
+
+			dobInput.addEventListener("blur", function () {
+				if (!this.value) {
+					this.type = "text";
+				}
+			});
+		});
+	</script>
+
+
+	<script>
+		document.addEventListener("click", function (event) {
+			// When the login button is clicked
+			if (event.target.classList.contains("login-button")) {
+				document.querySelector(".popup").style.display = "flex"; // Show the popup
+				document.querySelector(".popup-content").style.display = "block"; // Show the popup content
+				document.body.classList.add("no-scroll");
+
+			}
+		});
+
+	</script>
+
+	<script>
+		document.addEventListener("click", function (event) {
+			// When the login button is clicked
+			if (event.target.classList.contains("employer-btn")) {
+				document.querySelector(".employer-popup").style.display = "flex"; // Show the popup
+				document.querySelector(".employer-popup-content").style.display = "block"; // Show the popup content
+				document.body.classList.add("no-scroll");
+
+			}
+		});
+
+	</script>
+
+	<script>
+		document.getElementById("registerEmail").addEventListener("input", function () {
+			const emailInput = this;
+			const emailError = document.getElementById("emailError");
+
+			// Regular expression for email validation
+			const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+			// If email is invalid
+			if (!emailPattern.test(emailInput.value)) {
+				this.setCustomValidity('Please enter a valid email address (e.g., user@example.com)');
+				emailError.textContent = "Please enter a valid email address (e.g., user@example.com).";
+				emailInput.classList.add("is-invalid");
+			}
+			// If email is valid
+			else {
+				emailError.textContent = "";
+				emailInput.classList.remove("is-invalid");
+				this.setCustomValidity(''); // Clear any previous validation errors
+			}
+		});
+	</script>
+
+	<!-- JavaScript validation Full Name -->
+	<!--Edited by : Omkar Ghodke-->
+	<script>
+		document.getElementById("registerName").addEventListener("input", function () {
+			const nameInput = this;
+			const nameError = document.getElementById("nameError");
+			const textPattern = /^[a-zA-Z\s]+$/;  // Allow only letters and spaces
+
+			if (!textPattern.test(nameInput.value)) {
+				this.setCustomValidity('Please enter only letters (no numbers).');
+				nameError.textContent = "Please enter only letters (no numbers).";
+				nameInput.classList.add("is-invalid");  // Add error styling
+			} else {
+				nameError.textContent = "";
+				nameInput.classList.remove("is-invalid");  // Remove error styling
+				this.setCustomValidity(''); // Clear any previous validation errors
+			}
+		});
+	</script>
+	<!--Mobile Number Validation-->
+	<!--Edited by : Omkar Ghodke-->
+	<script>
+
+		document.getElementById('registerContact').addEventListener('input', function () {
+			const contactInput = this.value;
+
+			// Check if the entered value is 10 digits long
+			if (contactInput.length !== 10 || !/^\d+$/.test(contactInput)) {
+				this.setCustomValidity('Please enter a valid 10-digit contact number.');
+			} else {
+				this.setCustomValidity(''); // Clear any previous validation errors
+			}
+		});
+
+	</script>
+	<!-- JavaScript for Password Validation -->
+	<!--Edited by : Omkar Ghodke-->
+	<script>
+		function validatePassword(password) {
+			// Regular expression to check if the password meets the criteria
+			const passwordPattern = /^(?=.*[A-Z])(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{6,}$/;
+			return passwordPattern.test(password);
+		}
+
+		// Add event listener to the password field
+		document.getElementById("registerPassword").addEventListener("input", function () {
+			const passwordInput = this;
+			const passwordError = document.getElementById("passwordError");
+
+			if (!validatePassword(passwordInput.value)) {
+				this.setCustomValidity('Password must be at least 6 characters, contain one uppercase letter, and one special character (e.g., !@#$%).');
+				passwordError.textContent = "Password must be at least 6 characters, contain one uppercase letter, and one special character (e.g., !@#$%).";
+				passwordInput.classList.add("is-invalid");
+			} else {
+				passwordError.textContent = "";
+				passwordInput.classList.remove("is-invalid");
+				this.setCustomValidity('');
+			}
+		});
+
+		// Add event listener to the repeat password field to check if the passwords match
+		document.getElementById("registerRepeatPassword").addEventListener("input", function () {
+			const passwordInput = document.getElementById("registerPassword").value;
+			const repeatPasswordInput = this.value;
+			const repeatPasswordError = document.getElementById("repeatPasswordError");
+
+			if (repeatPasswordInput !== passwordInput) {
+				this.setCustomValidity('Password do not match')
+				repeatPasswordError.textContent = "Passwords do not match.";
+				this.classList.add("is-invalid");
+			} else {
+				repeatPasswordError.textContent = "";
+				this.setCustomValidity('');
+				this.classList.remove("is-invalid");
+			}
+		});
+	</script>
+
+	<!-- JavaScript for Date of Birth Validation -->
+	<!--Edited by : Omkar Ghodke-->
+	<script>
+		document.getElementById("registerDob").addEventListener("input", function () {
+			const dobInput = this.value;
+			const dobError = document.getElementById("dobError");
+
+			// Check if the user is 16 years or older
+			if (!isAbove16YearsOld(dobInput)) {
+				this.setCustomValidity('You must be at least 16 years old')
+				dobError.textContent = "You must be at least 16 years old.";
+				this.classList.add("is-invalid");
+			} else {
+				dobError.textContent = "";
+				this.setCustomValidity('');
+				this.classList.remove("is-invalid");
+			}
+		});
+
+		function isAbove16YearsOld(dob) {
+			const dobDate = new Date(dob);
+			const today = new Date();
+
+			// Calculate the difference in years between today and the DOB
+			const age = today.getFullYear() - dobDate.getFullYear();
+			const monthDiff = today.getMonth() - dobDate.getMonth();
+			const dayDiff = today.getDate() - dobDate.getDate();
+
+			// Check if the user is exactly or more than 16 years old
+			if (age > 16 || (age === 16 && (monthDiff > 0 || (monthDiff === 0 && dayDiff >= 0)))) {
+				return true;
+			}
+			return false;
+		}
+	</script>
+
+
+	<script>
+		// 🔹 Load Jobs Dynamically
+		document.addEventListener("DOMContentLoaded", function () {
+			fetchAllJobs();
+		});
+
+		function fetchAllJobs() {
+			fetch("/api/jobs")
+				.then(response => {
+					if (!response.ok) throw new Error("Failed to fetch jobs");
+					return response.json();
+				})
+				.then(data => {
+					let jobContainerWrapper = document.getElementById("all-jobs-container");
+					jobContainerWrapper.innerHTML = ""; // Clear previous content
+
+					if (data.length === 0) {
+						jobContainerWrapper.innerHTML = "<p>No jobs available.</p>";
+						return;
+					}
+
+					const colors = ["#fde7d5", "#d5f7ec", "#e2daf8", "#e1f3fe", "#fae2f2", "#eceff5", "#fdf5d5"];
+
+					data.forEach((job, index) => {
+						let jobContainer = document.createElement("div");
+						jobContainer.classList.add("job-container");
+
+						jobContainer.innerHTML = `
+                                           <div class="job-card" style="background-color:  ${colors[index % colors.length]}">				                            <div class="d-flex justify-content-between align-items-center">
+											<span class="date-badge">
+																									    ${job.postedAt ? new Date(job.postedAt).toLocaleDateString("en-US", {day: "numeric", month: "short", year: "numeric"}) : "N/A"}
+																									</span>					                            </div>
+				                            <h5 class="fw-bold">${job.jobTitle}</h5>
+				                            <div class="tags">
+				                                <span>${job.jobType.replace("_", " ")}</span>
+				                                <span>${job.experienceRequired} Exp</span>
+				                                <span>${job.workLocation}</span>
+				                            </div>
+				                        </div>
+				                        <div class="job-foot">
+				                            <div class="foot1"><strong>${job.salaryPackage || "N/A"}</strong></div>
+				                            <button class="details-btn">Details</button>
+				                        </div>
+				                    `;
+
+						jobContainerWrapper.appendChild(jobContainer);
+					});
+					observeJobCards();
+
+				})
+
+				.catch(error => console.error("Error fetching jobs:", error));
+		}
+
+		// 🔹 Show Login Popup When "Details" Button is Clicked
+		document.addEventListener("click", function (event) {
+			if (event.target.classList.contains("details-btn")) {
+				document.querySelector(".popup").style.display = "flex";
+				document.querySelector(".popup-content").style.display = "flex";
+
+
+			}
+		});
+
+		// Hide the popup when clicking on the overlay (but not the popup itself)
+		const overlay = document.querySelector(".popup");
+		overlay.addEventListener("click", (e) => {
+			if (e.target === overlay) {
+				document.querySelector(".popup-content").style.display = "none";
+				document.querySelector(".popup").style.display = "none";
+				document.body.classList.remove("no-scroll"); // Enable scrolling
+
+
+			}
+
+
+		});
+
+
+		// 🔹 Close Popup When Clicking Close Button
+		document.getElementById("close").addEventListener("click", function () {
+			document.querySelector(".popup").style.display = "none";
+			document.body.classList.remove("no-scroll"); // Enable scrolling
+
+		});
+
+		// 🔹 Handle Login Form Submission with Validation & Redirection
+		document.getElementById("loginForm").addEventListener("submit", function (event) {
+			event.preventDefault();
+
+			const usernameOrEmail = document.getElementById("emailOrUsername").value;
+			const password = document.getElementById("password").value;
+			const role = document.getElementById("roleSelect").value;
+
+			// Validation: Ensure all fields are filled
+			if (!usernameOrEmail || !password || !role) {
+				alert("Please fill in all fields and select a role.");
+				return;
+			}
+
+			if (role === "EMPLOYER") {
+				alert("Employer login not allowed here.");
+				return;
+			}
+
+			const BASE_URL = window.location.hostname.includes("localhost")
+				? "http://localhost:8081"
+				: "https://itjobsxpert.com";
+
+
+			fetch(`${BASE_URL}/api/auth/login`, {
+				method: "POST",
+				headers: {"Content-Type": "application/json"},
+				body: JSON.stringify({usernameOrEmail, password, role})
+			})
+				.then(response => {
+					if (!response.ok) {
+						return response.json().then(err => {throw new Error(err.error);});
+					}
+					return response.json();
+				})
+				.then(data => {
+					console.log("Login successful:", data);
+
+					// 🔹 Store JWT Token in localStorage
+					sessionStorage.setItem("token", data.token);
+
+					// 🔹 Redirect User Based on Role
+					let decodedToken = parseJwt(data.token);
+
+					switch (decodedToken.role) {
+						case "ADMIN":
+							window.location.href = "/admin_dashboard.html";
+							break;
+						case "USER":
+							window.location.href = "/user_dashboard.html";
+							break;
+						default:
+							console.error("Unknown role:", decodedToken.role);
+							window.location.href = "/login.html";
+					}
+
+
+					document.querySelector(".popup").style.display = "none";
+				})
+				.catch(error => {
+					console.error("Error during login:", error);
+					alert("Incorrect Credentials.Please Try Again " + error.message);
+				});
+		});
+
+		// 🔹 Decode JWT Function
+		function parseJwt(token) {
+			try {
+				let base64Url = token.split('.')[1];
+				let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+				return JSON.parse(atob(base64));
+			} catch (e) {
+				return null;
+			}
+		}
+	</script>
+	<script>
+		document.getElementById("employerLoginForm").addEventListener("submit", function (event) {
+			event.preventDefault();
+
+			const usernameOrEmail1 = document.getElementById("emailOrUsername1").value;
+			const password1 = document.getElementById("password1").value;
+			const role1 = "EMPLOYER"; // fixed role
+
+			if (!usernameOrEmail1 || !password1) {
+				alert("Please fill in all fields.");
+				return;
+			}
+
+			const BASE_URL = window.location.hostname.includes("localhost")
+				? "http://localhost:8081"
+				: "https://itjobsxpert.com";
+
+			fetch(`${BASE_URL}/api/auth/login`, {
+				method: "POST",
+				headers: {"Content-Type": "application/json"},
+				body: JSON.stringify({
+					usernameOrEmail: usernameOrEmail1,
+					password: password1,
+					role: role1
+				})
+			})
+				.then(response => {
+					if (!response.ok) {
+						return response.json().then(err => {throw new Error(err.error);});
+					}
+					return response.json();
+				})
+				.then(data => {
+					console.log("Login successful:", data);
+					sessionStorage.setItem("token", data.token);
+
+					let decodedToken = parseJwt(data.token);
+
+					switch (decodedToken.role) {
+						case "EMPLOYER":
+							window.location.href = "/employer_dashboard.html";
+							break;
+						default:
+							console.error("Unknown role:", decodedToken.role);
+							window.location.href = "/login.html";
+					}
+
+					document.querySelector(".employer-popup").style.display = "none";
+				})
+				.catch(error => {
+					console.error("Error during login:", error);
+					alert("Incorrect Credentials. Please Try Again. " + error.message);
+				});
+		});
+
+		function parseJwt(token) {
+			try {
+				let base64Url = token.split('.')[1];
+				let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+				return JSON.parse(atob(base64));
+			} catch (e) {
+				return null;
+			}
+		}
+	</script>
+
+
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			const signupButton = document.getElementById("signup");
+			if (signupButton) {
+				signupButton.addEventListener("click", function () {
+					document.querySelector(".popup-contentsign").style.display = "flex";
+					document.querySelector(".popupsign").style.display = "flex";
+
+					// ✅ Hide login popup when opening signup
+					document.querySelector(".popup-content").style.display = "none";
+					document.querySelector(".popup").style.display = "none";
+				});
+			}
+
+			// Close signup popup when clicking outside
+			const signupOverlay = document.querySelector(".popupsign");
+			if (signupOverlay) {
+				signupOverlay.addEventListener("click", function (event) {
+					if (event.target === signupOverlay) {
+						closeSignupPopup();
+					}
+				});
+			}
+
+			// Close signup popup when clicking "X" button
+			const closeSignupButton = document.getElementById("closesign");
+			if (closeSignupButton) {
+				closeSignupButton.addEventListener("click", closeSignupPopup);
+			}
+
+			function closeSignupPopup() {
+				document.querySelector(".popup-contentsign").style.display = "none";
+				document.querySelector(".popupsign").style.display = "none";
+				document.body.classList.remove("no-scroll"); // Enable scrolling
+
+			}
+
+			const signupForm = document.getElementById("signupForm");
+			let isValid = true;
+			if (signupForm) {
+				signupForm.addEventListener("submit", async function (event) {
+					event.preventDefault();
+
+					// Get input values
+					const name = document.getElementById("registerName").value.trim();
+					const username = document.getElementById("registerUsername").value.trim();
+					const email = document.getElementById("registerEmail").value.trim();
+					const contact = document.getElementById("registerContact").value.trim();
+					const gender = document.getElementById("registerGender").value;
+					const dateofBirth = document.getElementById("registerDob").value;
+					const password = document.getElementById("registerPassword").value;
+					const repeatPassword = document.getElementById("registerRepeatPassword").value;
+					const resumeFile = document.getElementById("resumeFile").files[0];
+
+					// Validate inputs
+					if (!name || !username || !email || !contact || !gender || !dateofBirth || !password || !repeatPassword) {
+						alert("Please fill in all fields.");
+						return;
+					}
+
+
+					if (!resumeFile) {
+					  alert("Resume is required to complete registration.");
+					  return;
+					}
+
+					if (password !== repeatPassword) {
+						alert("Passwords do not match!");
+						return;
+					}
+
+					const user = {
+						fullName: name,
+						username: username,
+						email: email,
+						contact: contact,
+						gender: gender,
+						dateofBirth: dateofBirth,
+						password: password
+					};
+
+					const BASE_URL = window.location.hostname.includes("localhost")
+						? "http://localhost:8081"
+						: "https://itjobsxpert.com";
+
+					try {
+						// Step 1: Register user
+						const registerRes = await fetch(`${BASE_URL}/api/auth/register`, {
+							method: "POST",
+							headers: { "Content-Type": "application/json" },
+							body: JSON.stringify(user)
+						});
+
+						const registerData = await registerRes.json();
+
+						if (!(registerRes.status === 200 || registerRes.status === 201)) {
+							alert("Error: " + (registerData.message || "Registration failed."));
+							return;
+						}
+
+						const userId = registerData.userId || registerData.id || extractUserIdSomehow(registerData);
+
+						// Step 2: Upload resume
+						const formData = new FormData();
+						formData.append("userId", userId);
+						formData.append("file", resumeFile);
+
+						const uploadRes = await fetch(`${BASE_URL}/api/resumes/upload`, {
+							method: "POST",
+							body: formData
+						});
+
+						const uploadData = await uploadRes.json();
+
+						if (uploadRes.ok) {
+							alert("Registration successful!");
+						} else {
+							alert("Registration Failed .Try again !! " + (uploadData.error || "Unknown error"));
+						}
+
+						// ✅ Reset form and switch to login popup
+						signupForm.reset();
+						closeSignupPopup();
+						document.querySelector(".popup-content").style.display = "flex";
+						document.querySelector(".popup").style.display = "flex";
+
+					} catch (err) {
+						console.error("Error during signup or resume upload:", err);
+						alert("An unexpected error occurred.");
+					}
+				});
+
+			}
+		});
+
+	</script>
+
+
+
+
+	</main>
+	<footer class="py-4 bg-light mt-auto">
+		<div class="container-fluid px-4">
+			<div class="d-flex align-items-center justify-content-between small">
+				<div class="text-muted">Copyright &copy;SAR-<span style=" color:#FF0000">i</span>NFOTECH 2025</div>
+				<div>
+					Designed By : <a href="https://nexasoftware.com" style=" color:#FF0000">NEXA SOFTWARE</a>
+					<!--<a href="#">Privacy Policy</a>
+						&middot;
+						<a href="#">Terms &amp; Conditions</a>-->
+				</div>
+			</div>
+		</div>
+	</footer>
+	</div>
+	</div>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+		crossorigin="anonymous"></script>
+	<script src="dashboard.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"
+		crossorigin="anonymous"></script>
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			const sidebarToggle = document.getElementById("sidebarToggle");
+			const body = document.body;
+
+			if (sidebarToggle) {
+				sidebarToggle.addEventListener("click", function () {
+					body.classList.toggle("sb-sidenav-toggled");
+				});
+			}
+		});
+	</script>
+	<script>
+		function observeJobCards() {
+			const jobCards = document.querySelectorAll(".job-container");
+
+			const observer = new IntersectionObserver(
+				(entries, observer) => {
+					entries.forEach(entry => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add("show");
+							observer.unobserve(entry.target); // Stop observing once it's shown
+						}
+					});
+				},
+				{threshold: 0.2} // Trigger animation when 20% of the element is visible
+			);
+
+			jobCards.forEach(jobCard => observer.observe(jobCard));
+		}
+	</script>
+	<script>
+		function searchJobs() {
+			let searchInput = document.getElementById("job-search").value.toLowerCase();
+			let jobContainerWrapper = document.getElementById("all-jobs-container");
+
+			jobContainerWrapper.innerHTML = ""; // Clear previous jobs
+
+			let filteredJobs = window.allJobs.filter(job =>
+				job.jobTitle.toLowerCase().includes(searchInput) ||
+				job.jobType.toLowerCase().includes(searchInput) ||
+				job.experienceRequired.toString().includes(searchInput) ||
+				job.workLocation.toLowerCase().includes(searchInput)
+			);
+
+			if (filteredJobs.length === 0) {
+				jobContainerWrapper.innerHTML = "<p>No jobs match your search.</p>";
+				return;
+			}
+
+			filteredJobs.forEach(job => {
+				let jobContainer = document.createElement("div");
+				jobContainer.classList.add("job-container");
+
+				jobContainer.innerHTML = `
+		            <div class="job-card">
+		                <div class="d-flex justify-content-between align-items-center">
+		                    <span class="date-badge">${job.postingDate || "N/A"}</span>
+		                </div>
+		                <h5 class="fw-bold">${job.jobTitle}</h5>
+		                <div class="tags">
+		                    <span>${job.jobType}</span>
+		                    <span>${job.experienceRequired} Exp</span>
+		                    <span>${job.workLocation}</span>
+		                </div>
+		            </div>
+		            <div class="job-foot">
+		                <div class="foot1"><strong>${job.salaryPackage || "N/A"}</strong></div>
+		                <button class="details-btn">Details</button>
+		            </div>
+		        `;
+
+				jobContainerWrapper.appendChild(jobContainer);
+			});
+
+			// Reapply scrolling animation
+			observeJobCards();
+		}
+
+		function observeJobCards() {
+			const jobCards = document.querySelectorAll(".job-container");
+
+			const observer = new IntersectionObserver(
+				(entries, observer) => {
+					entries.forEach(entry => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add("show");
+							observer.unobserve(entry.target);
+						}
+					});
+				},
+				{threshold: 0.2}
+			);
+
+			jobCards.forEach(jobCard => observer.observe(jobCard));
+		}
+
+		// Attach event listener to search input
+		document.getElementById("job-search").addEventListener("input", searchJobs);
+	</script>
+	<script>
+		function employer_closeSignupPopup() {
+			document.querySelector(".employer-popup-contentsign").style.display = "none";
+			document.querySelector(".employer-popup-sign").style.display = "none";
+			document.body.classList.remove("no-scroll"); // Fixed: use remove() instead of classList()
+		}
+		document.addEventListener("DOMContentLoaded", function () {
+			const employer_signupForm = document.getElementById("employer-signupForm");
+			let isValid = true;
+			if (employer_signupForm) {
+				employer_signupForm.addEventListener("submit", function (event) {
+					event.preventDefault();
+
+					// Get input values
+					const emp_name = document.getElementById("emp_registerName").value.trim();
+					const emp_username = document.getElementById("emp_registerUsername").value.trim();
+					const emp_email = document.getElementById("emp_registerEmail").value.trim();
+					const emp_contact = document.getElementById("emp_registerContact").value.trim();
+					const emp_companyName = document.getElementById("emp_registerCompany").value.trim();
+					const emp_password = document.getElementById("emp_registerPassword").value;
+					const emp_repeatPassword = document.getElementById("emp_registerRepeatPassword").value;
+
+					// Validate inputs
+					if (!emp_name || !emp_username || !emp_email || !emp_contact || !emp_companyName || !emp_password || !emp_repeatPassword) {
+						alert("Please fill in all fields.");
+						return;
+					}
+
+					if (emp_password !== emp_repeatPassword) {
+						alert("Passwords do not match!");
+						return;
+					}
+
+					const payload = {
+						employer: {
+							name: emp_name,
+							username: emp_username,
+							email: emp_email,
+							contact: emp_contact,
+							password: emp_password
+						},
+						companyName: emp_companyName
+					};
+
+					const BASE_URL = window.location.hostname.includes("localhost")
+						? "http://localhost:8081"
+						: "https://itjobsxpert.com";
+
+					// Send data to backend
+					fetch(`${BASE_URL}/api/employer/register`, {
+						method: "POST",
+						headers: {"Content-Type": "application/json"},
+						body: JSON.stringify(payload),
+					})
+						.then(response => response.json().then(data => ({status: response.status, body: data})))
+						.then(({status, body}) => {
+							if (status === 200 || status === 201) {
+								alert("Employer registration successful!");
+								employer_closeSignupPopup(); // Close popup
+
+								// Optionally open login popup
+								document.querySelector(".employer-popup-content").style.display = "flex";
+								document.querySelector(".employer-popup").style.display = "flex";
+
+								employer_signupForm.reset();
+							} else {
+								alert("Error: " + (body.message || "Registration failed. Please try again."));
+							}
+						})
+						.catch(error => {
+							console.error("Registration Error:", error);
+							alert("An error occurred. Please try again.");
+						});
+				});
+			}
+			const employer_signupButton = document.getElementById("employer-signup");
+			if (employer_signupButton) {
+				employer_signupButton.addEventListener("click", function () {
+					document.querySelector(".employer-popup-contentsign").style.display = "flex";
+					document.querySelector(".employer-popup-sign").style.display = "flex";
+					document.querySelector(".employer-popup-content").style.display = "none";
+					document.querySelector(".employer-popup").style.display = "none";
+				});
+			}
+
+			const employer_closeSignupButton = document.getElementById("employer-closesign");
+			if (employer_closeSignupButton) {
+				employer_closeSignupButton.addEventListener("click", employer_closeSignupPopup);
+			}
+		});
+	</script>
+
+	
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verify OTP</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <style>
+    body {
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .verify-container {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+
+      transform: translateX(100%);
+      animation: slideIn 0.5s ease-out forwards;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .otp-input {
+      width: 50px;
+      height: 50px;
+      margin: 0 5px;
+      font-size: 24px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .otp-input:focus {
+      border-color: #007bff;
+      outline: none;
+      box-shadow: 0 0 3px #007bff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .resend-link {
+      display: block;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="verify-container">
+    <h3>Verify</h3>
+    <p>Your code was sent to your registered email</p>
+    <form id="verifyOtpForm">
+      <div class="d-flex justify-content-center mb-3">
+        <input type="text" class="otp-input" maxlength="1" />
+        <input type="text" class="otp-input" maxlength="1" />
+        <input type="text" class="otp-input" maxlength="1" />
+        <input type="text" class="otp-input" maxlength="1" />
+        <input type="text" class="otp-input" maxlength="1" />
+        <input type="text" class="otp-input" maxlength="1" />
+      </div>
+      <button type="submit" class="btn btn-primary">Verify</button>
+	  
+    </form>
+	<p class="text-small mt-3">Didn't receive code? <a href="#">Request again</a></p>
+  </div>
+
+  <script>
+	const inputs = document.querySelectorAll('.otp-input');
+
+	// Auto-focus input
+	inputs.forEach((input, index) => {
+	  input.addEventListener('input', () => {
+	    if (input.value.length === 1 && index < inputs.length - 1) {
+	      inputs[index + 1].focus();
+	    }
+	  });
+
+	  input.addEventListener('keydown', (e) => {
+	    if (e.key === "Backspace" && input.value === "" && index > 0) {
+	      inputs[index - 1].focus();
+	    }
+	  });
+	});
+
+	document.getElementById("verifyOtpForm").addEventListener("submit", async function (e) {
+	  e.preventDefault();
+
+	  const otp = Array.from(inputs).map(input => input.value).join('');
+	  const id = sessionStorage.getItem("resetId");
+
+	  if (!otp || otp.length !== 6) {
+	    alert("Please enter the full 6-digit OTP.");
+	    return;
+	  }
+
+	  if (!id) {
+	    alert("Session expired or missing reset ID. Please try again.");
+	    return;
+	  }
+
+	  try {
+
+      const BASE_URL = window.location.hostname.includes("localhost")
+				? "http://localhost:8081"
+				: "https://itjobsxpert.com";
+
+	    const response = await fetch(`${BASE_URL}/api/auth/verify-otp`, {
+	      method: "POST",
+	      headers: {
+	        "Content-Type": "application/json"
+	      },
+	      body: JSON.stringify({
+	        id: id,
+	        otp: otp
+	      })
+	    });
+
+	    const data = await response.text(); // ✅ get plain text response
+
+	    if (response.ok) {
+	      alert(data || "OTP verified successfully!");
+	      window.location.href = "reset-password.html";
+	    } else {
+	      alert(data || "Invalid or expired OTP. Please try again.");
+	    }
+
+	  } catch (err) {
+	    console.error("Error verifying OTP:", err);
+	    alert("Server error. Please try again later.");
+	  }
+	});
+
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

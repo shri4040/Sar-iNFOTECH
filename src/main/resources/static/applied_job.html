@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Applied Jobs</title>
+	<link href="css/applied_flex.css" rel="stylesheet" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+	<style>
+		.back-button {
+			display: inline-flex;
+			align-items: center;
+			padding: 7px 34px;
+			border: 2px solid #00C382;
+			border-radius: 999px;
+			color: #00C382;
+			font-family: sans-serif;
+			font-size: 18px;
+			text-decoration: none;
+			transition: background 0.3s, color 0.3s;
+
+		}
+
+		.back-button .arrow {
+			font-size: 20px;
+			margin-right: 8px;
+		}
+
+		.back-button:hover {
+			background-color: #00C382;
+			color: white;
+		}
+	</style>
+</head>
+
+<body class="bg-light">
+	<div class="container mt-5">
+		<a href="javascript:history.back()" class="back-button">
+			<span class="arrow">&#x276E;</span> Back
+		</a>
+		<h2 class="text-center fw-bold text-primary">My Applied Jobs</h2>
+		<p class="text-center text-muted">Track the status of jobs you've applied for.</p>
+
+		<!-- Error Message -->
+		<div id="error-message" class="alert alert-danger d-none" role="alert"></div>
+
+		<div class="card mb-4" style="border: none !important;background: transparent !important;">
+			<div class="job-container-wrapper" id="all-jobs-container">
+				<!-- Jobs will be dynamically loaded here -->
+			</div>
+		</div>
+
+		<p id="no-jobs" class="text-center text-muted fs-5 mt-4" style="display: none;">
+			You have not applied for any jobs yet.
+		</p>
+	</div>
+
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			let token = sessionStorage.getItem("token");
+
+			if (!token) {
+				redirectToLogin();
+				return;
+			}
+
+			let decodedToken = parseJwt(token);
+			if (!decodedToken || !decodedToken.sub) {
+				console.warn("Invalid token, logging out...");
+				logoutUser();
+				return;
+			}
+
+			checkTokenExpiration(decodedToken);
+			fetchAppliedJobs(); // ✅ Fetch jobs on page load
+
+			// ✅ Attach logout event if button exists
+			let logoutButton = document.getElementById("logoutBtn");
+			if (logoutButton) {
+				logoutButton.addEventListener("click", logoutUser);
+			}
+		});
+
+		function parseJwt(token) {
+			try {
+				let base64Url = token.split('.')[1];
+				let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+				return JSON.parse(atob(base64));
+			} catch (e) {
+				console.error("Error decoding token:", e);
+				return null;
+			}
+		}
+
+		function checkTokenExpiration(decodedToken) {
+			if (!decodedToken || !decodedToken.exp) return;
+
+			let expiryTime = decodedToken.exp * 1000;
+			let currentTime = Date.now();
+
+			if (expiryTime < currentTime) {
+				alert("Session expired. Redirecting to homepage.");
+				logoutUser();
+			} else {
+				setTimeout(logoutUser, expiryTime - currentTime);
+			}
+		}
+
+		function logoutUser() {
+			console.log("Logging out...");
+			sessionStorage.removeItem("token");
+			sessionStorage.clear();
+			window.location.replace("index.html");
+		}
+
+		function redirectToLogin() {
+			alert("You need to log in to view this page.");
+			window.location.href = "login.html";
+		}
+
+		function fetchAppliedJobs() {
+			let token = sessionStorage.getItem("token");
+
+			fetch("/api/user/applied-jobs", {
+				method: "GET",
+				headers: {
+					"Authorization": `Bearer ${token}`,
+					"Content-Type": "application/json"
+				}
+			})
+				.then(response => {
+					if (!response.ok) {
+						throw new Error("Failed to fetch applied jobs");
+					}
+					return response.json();
+				})
+				.then(data => {
+					if (data?.jobs) {
+						renderAppliedJobs(data.jobs);
+					} else {
+						throw new Error("No jobs found");
+					}
+				})
+				.catch(error => {
+					console.error("Error:", error);
+					displayError("Error fetching applied jobs. Please try again.");
+				});
+		}
+
+		function renderAppliedJobs(jobs) {
+			const appliedJobContainer = document.getElementById("all-jobs-container");
+			const noJobsMessage = document.getElementById("no-jobs");
+
+			appliedJobContainer.innerHTML = "";
+
+			if (!jobs.length) {
+				noJobsMessage.style.display = "block";
+				return;
+			}
+
+			noJobsMessage.style.display = "none";
+
+			let statusStyles = {
+				"UNDER_REVIEW": {bg: "#FFFF8F", color: "black", icon: "⏳"}, // Clock icon
+				"ACCEPTED": {bg: "green", color: "white", icon: "✅"}, // Checkmark
+				"REJECTED": {bg: "red", color: "white", icon: "❌"} // Cross
+			};
+
+			const colors = ["#fde7d5", "#d5f7ec", "#e2daf8", "#e1f3fe", "#fae2f2", "#eceff5", "#fdf5d5"];
+
+
+			jobs.forEach((job, index) => {
+				let jobContainer = document.createElement("div");
+				jobContainer.classList.add("job-container");
+
+				let status = statusStyles[job.applicationStatus] || {bg: "#6C757D", color: "white", icon: ""};
+
+				jobContainer.innerHTML = `
+				<div class="job-card" style="background-color:  ${colors[index % colors.length]}">
+		                <div class="d-flex justify-content-between align-items-center">
+		                    <span class="date-badge">Applied on: ${new Date(job.appliedAt).toLocaleDateString()}</span>
+		                </div>
+		                <h5 class="fw-bold">${job.jobTitle}</h5>
+		                <div class="tags">
+		                    <span>${job.jobType.replace("_", " ")}</span>
+		                    <span>${job.experienceRequired} Exp</span>
+		                    <span>${job.workLocation}</span>
+		                </div>
+		            </div>
+		            <div class="job-foot">
+		                <div class="foot1"><strong>${job.salaryPackage || "N/A"}</strong></div>
+		                <button class="status-btn" 
+		                    style="background-color: ${status.bg}; 
+		                           color: ${status.color}; 
+		                           padding: 8px 12px; 
+		                           font-weight: bold; 
+		                           border-radius: 25px; 
+		                           display: flex; 
+		                           align-items: center; 
+								   border-width: thin;
+		                           gap: 5px;">
+		                    ${status.icon} ${job.applicationStatus.replace("_", " ")}
+		                </button>
+		            </div>
+		        `;
+
+				appliedJobContainer.appendChild(jobContainer);
+			});
+
+			observeJobCards(); // ✅ Ensure animations still work
+		}
+
+		function displayError(message) {
+			let errorDiv = document.getElementById("error-message");
+			errorDiv.textContent = message;
+			errorDiv.classList.remove("d-none");
+		}
+
+		function observeJobCards() {
+			const jobCards = document.querySelectorAll(".job-container");
+
+			const observer = new IntersectionObserver(
+				(entries, observer) => {
+					entries.forEach(entry => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add("show");
+							observer.unobserve(entry.target); // Stop observing once it's shown
+						}
+					});
+				},
+				{threshold: 0.2} // Trigger animation when 20% of the element is visible
+			);
+
+			jobCards.forEach(jobCard => observer.observe(jobCard));
+		}
+
+
+	</script>
+
+	<!-- Bootstrap & Other Scripts -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

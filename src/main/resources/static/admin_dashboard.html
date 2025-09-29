@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+	<meta name="description" content="" />
+	<meta name="author" content="" />
+	<title>Admin</title>
+	<link href="css/admin_dashboard.css" rel="stylesheet" />
+	<link href="css/flex.css" rel="stylesheet" />
+	<script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+	<style>
+		body {
+			font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+			margin: 0;
+			padding: 0;
+			background-color: #f9fafb;
+			display: flex;
+			justify-content: center;
+			align-items: flex-start;
+			min-height: 100vh;
+			padding-top: 10vh;
+		}
+
+		.container {
+			width: 100%;
+			max-width: 800px;
+			text-align: center;
+			padding: 0 20px;
+		}
+
+		h1 {
+			font-size: 2.5rem;
+			font-weight: 700;
+			color: #4b5563;
+			margin-bottom: 2rem;
+		}
+
+		.search-container {
+			display: flex;
+			align-items: center;
+			background-color: white;
+			border-radius: 50px;
+			padding: 0.5rem 0.75rem;
+			box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+			width: 100%;
+		}
+
+		.search-icon {
+			color: #9ca3af;
+			font-size: 1.2rem;
+			margin: 0 0.75rem;
+		}
+
+		.search-input {
+			flex-grow: 1;
+			border: none;
+			outline: none;
+			font-size: 1rem;
+			padding: 0.75rem 0.5rem;
+			color: #4b5563;
+			background: transparent;
+		}
+
+		.search-input::placeholder {
+			color: #9ca3af;
+		}
+
+		.search-button {
+			background-color: #2563eb;
+			color: white;
+			border: none;
+			border-radius: 50px;
+			padding: 0.75rem 1.5rem;
+			font-size: 1rem;
+			font-weight: 500;
+			cursor: pointer;
+			transition: background-color 0.2s;
+		}
+
+		.search-button:hover {
+			background-color: #1d4ed8;
+		}
+
+		.no-jobs-message {
+			color: #4b5563;
+			margin-top: 1.5rem;
+			font-size: 1rem;
+			display: none;
+		}
+
+		@media (max-width: 640px) {
+			h1 {
+				font-size: 2rem;
+			}
+
+			.search-container {
+				flex-direction: column;
+				border-radius: 24px;
+				padding: 1rem;
+			}
+
+			.search-input-group {
+				display: flex;
+				width: 100%;
+				margin-bottom: 0.75rem;
+				align-items: center;
+			}
+
+			.search-button {
+				width: 100%;
+			}
+		}
+	</style>
+	<style>
+			.page-btn {
+				width: 40px;
+				height: 40px;
+				border: 1px solid #ddd;
+				background-color: white;
+				color: #000;
+				border-radius: 10px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+				font-weight: 500;
+				transition: all 0.2s ease-in-out;
+				margin: 0 4px;
+				box-shadow: none;
+			}
+
+			/* Active (current) page style */
+			.page-btn.active {
+				background-color: #ff7a2f; /* Orange */
+				color: white;
+				font-weight: 600;
+				border: none;
+			}
+
+			/* Optional: hover effect */
+			.page-btn:hover:not(.active) {
+				background-color: #f3f3f3;
+			}
+
+		</style>
+
+</head>
+
+<body class="sb-nav-fixed">
+	<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+		<!-- Navbar Brand-->
+		<a class="navbar-brand ps-3" href="admin_dashboard.html"><span style=" color:#FF0000">i</span>tjobsxpert</a>
+		<!-- Sidebar Toggle-->
+		<button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i
+				class="fas fa-bars"></i></button>
+		<!-- Navbar Search-->
+		<form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+			<div class="input-group">
+
+			</div>
+		</form>
+		<!-- Navbar-->
+		<ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+			<li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown"
+					aria-expanded="false"><i class="fas fa-user fa-fw"></i>
+					<strong id="username">Loading...</strong>
+
+				</a>
+				<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+					<!--					<li><a class="dropdown-item" href="#!">My Profile</a></li>
+-->
+					<li>
+						<!--						<hr class="dropdown-divider" />
+-->
+					</li>
+					<li><a class="dropdown-item" href="#" id="logoutBtn">Logout</a></li>
+				</ul>
+			</li>
+		</ul>
+	</nav>
+	<div id="layoutSidenav">
+		<div id="layoutSidenav_nav">
+			<nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+				<div class="sb-sidenav-menu">
+					<div class="nav">
+						<a class="nav-link" href="admin_dashboard.html">
+							<div class="sb-nav-link-icon">🏠</div>
+							Dashboard
+						</a>
+
+						<ul class="nav flex-column">
+							<li class="nav-item">
+								<a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
+									data-bs-target="#collapseJobs" aria-expanded="false" aria-controls="collapseJobs">
+									<div class="sb-nav-link-icon">💼</div>
+									Jobs
+									<div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+								</a>
+								<div class="collapse" id="collapseJobs" aria-labelledby="headingOne"
+									data-bs-parent="#sidenavAccordion">
+									<nav class="sb-sidenav-menu-nested nav">
+										<a class="nav-link" href="Job-Profile.html">Job Profile</a>
+										<a class="nav-link" href="create-job.html">Create Job</a>
+										<a class="nav-link" href="company-list.html">Company List</a>
+									</nav>
+								</div>
+							</li>
+
+							<li class="nav-item">
+								<a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
+									data-bs-target="#collapseTraining1" aria-expanded="false"
+									aria-controls="collapseTraining1">
+									<div class="sb-nav-link-icon">📚</div>
+									Training
+									<div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+								</a>
+								<div class="collapse" id="collapseTraining1" aria-labelledby="headingOne"
+									data-bs-parent="#sidenavAccordion">
+									<nav class="sb-sidenav-menu-nested nav">
+										<a class="nav-link" href="Create_Training.html">Create Training Module</a>
+										<a class="nav-link" href="admin_traininglist.html">Training List</a>
+									</nav>
+								</div>
+							</li>
+
+							<li class="nav-item">
+								<a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
+									data-bs-target="#collapseUsersEmployers" aria-expanded="false"
+									aria-controls="collapseUsersEmployers">
+									<div class="sb-nav-link-icon">🙍‍</div>
+									Users and Employers List
+									<div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+								</a>
+								<div class="collapse" id="collapseUsersEmployers" aria-labelledby="headingOne"
+									data-bs-parent="#sidenavAccordion">
+									<nav class="sb-sidenav-menu-nested nav">
+										<a class="nav-link" href="User_List.html">Users List</a>
+										<a class="nav-link" href="Employer_List.html">Employers List</a>
+									</nav>
+								</div>
+							</li>
+						</ul>
+					</div>
+
+				</div>
+				<div class="sb-sidenav-footer">
+					<div class="small">Logged in as:</div>
+					<span id="sidebar-username">Loading...</span>
+
+				</div>
+			</nav>
+		</div>
+		<script>
+			document.addEventListener("DOMContentLoaded", function () {
+				let token = sessionStorage.getItem("token");
+
+				if (token) {
+					let decoded = parseJwt(token);
+
+					if (!decoded || !decoded.sub) {
+						console.warn("Invalid token, logging out...");
+						logoutUser();
+						return;
+					}
+
+					let username = decoded.sub;
+
+					// Update username in navbar & sidebar
+					document.querySelectorAll("#username, #sidebar-username").forEach(el => {
+						if (el) el.textContent = username;
+					});
+
+					checkTokenExpiration(decoded);
+				} else {
+					redirectToLogin();
+				}
+
+				// Logout button functionality
+				let logoutBtn = document.getElementById("logoutBtn");
+				if (logoutBtn) {
+					logoutBtn.addEventListener("click", logoutUser);
+				}
+			});
+
+			// 🔹 Decode JWT Function
+			function parseJwt(token) {
+				try {
+					let base64Url = token.split('.')[1];
+					let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+					return JSON.parse(atob(base64));
+				} catch (e) {
+					console.error("Error decoding token:", e);
+					return null;
+				}
+			}
+
+			// 🔹 Check Token Expiry
+			function checkTokenExpiration(decodedToken) {
+				if (!decodedToken || !decodedToken.exp) return;
+
+				let expiryTime = decodedToken.exp * 1000;
+				let currentTime = Date.now();
+
+				if (expiryTime < currentTime) {
+					alert("Session expired. Redirecting to homepage.");
+					logoutUser();
+				} else {
+					// Set timeout to auto-logout when token expires
+					setTimeout(logoutUser, expiryTime - currentTime);
+				}
+			}
+
+			// 🔹 Logout Function
+			function logoutUser() {
+				sessionStorage.removeItem("token"); // Clear session token
+				window.location.href = "index.html"; // Redirect to login
+			}
+
+			// 🔹 Redirect to Login if No Token
+			function redirectToLogin() {
+				if (!window.location.pathname.endsWith("index.html")) {
+					window.location.href = "index.html";
+				}
+			}
+
+			// 🔹 Check Token Expiry Periodically
+			setInterval(function () {
+				let token = sessionStorage.getItem("token");
+				if (!token) {
+					redirectToLogin();
+					return;
+				}
+
+				let decodedToken = parseJwt(token);
+				if (!decodedToken || decodedToken.exp * 1000 < Date.now()) {
+					alert("Session expired. Redirecting to homepage.");
+					logoutUser();
+				}
+			}, 60000); // Check every 60 seconds
+		</script>
+
+		<div id="layoutSidenav_content">
+			<main>
+				<div class="container-fluid px-4">
+					<div class="bg-gradient-to-b from-white-100 to-white flex justify-center items-center  h-[40vh]">
+						<div class="container">
+							<h1>Find your dream job now</h1>
+
+							<div class="search-container">
+								<div class="search-icon">
+									<i class="fas fa-search"></i>
+								</div>
+								<input id="searchTitle" type="text" class="search-input" placeholder="Enter Job Title">
+								<button id="searchButton" class="search-button">
+									Search
+								</button>
+							</div>
+
+							<p id="noJobsMessage" class="no-jobs-message">No jobs found</p>
+						</div>
+
+						<script>
+							document.addEventListener("DOMContentLoaded", function () {
+								document.getElementById("searchContainer")?.classList.add("active");
+								const searchButton = document.getElementById("searchButton");
+								const searchTitle = document.getElementById("searchTitle");
+								const noJobsMessage = document.getElementById("noJobsMessage");
+
+								// ✅ Moved outside so it's reusable
+								function performSearch() {
+									let title = searchTitle.value.trim().toLowerCase();
+									let found = false;
+
+									let jobCards = document.querySelectorAll(".job-container");
+
+									jobCards.forEach(jobCard => {
+										let jobTitle = jobCard.querySelector("h5").textContent.trim().toLowerCase();
+										let matchesTitle = !title || jobTitle.includes(title);
+
+										if (matchesTitle) {
+											jobCard.style.display = "block";
+											found = true;
+										} else {
+											jobCard.style.display = "none";
+										}
+									});
+
+									noJobsMessage.style.display = found ? "none" : "block";
+								}
+
+								// 🔍 Click search
+								searchButton.addEventListener("click", performSearch);
+
+								// 🔁 Live search
+								searchTitle.addEventListener("input", performSearch);
+
+								// ⌨️ Enter key search
+								searchTitle.addEventListener("keypress", function (e) {
+									if (e.key === "Enter") {
+										e.preventDefault();
+										performSearch();
+									}
+								});
+							});
+						</script>
+
+						<div class="card mb-4"
+							style="margin-top: 1.5rem; border: none !important; background: transparent !important;">
+							<div class="job-container-wrapper" id="all-jobs-container">
+								<!-- Jobs will be dynamically loaded here -->
+							</div>
+							<div id="pagination-controls" class="mt-4 d-flex justify-content-center gap-2"></div>
+
+						</div>
+					</div>
+					<script>
+						let currentPage = 1;
+						const jobsPerPage = 4; // You can change this number based on how many jobs per page you want
+						let allJobs = []; // Store all jobs here after fetching
+
+
+						function fetchAllJobs() {
+							fetch("/api/jobs/active")
+								.then(response => {
+									if (!response.ok) throw new Error("Failed to fetch jobs");
+									return response.json();
+								})
+								.then(data => {
+									allJobs = data; // Store all jobs
+									renderJobsPage(currentPage); // Render only current page
+								})
+								.catch(error => console.error("Error fetching jobs:", error));
+						}
+						function renderJobsPage(page) {
+							const jobContainerWrapper = document.getElementById("all-jobs-container");
+							jobContainerWrapper.innerHTML = "";
+
+							const startIndex = (page - 1) * jobsPerPage;
+							const endIndex = startIndex + jobsPerPage;
+							const paginatedJobs = allJobs.slice(startIndex, endIndex);
+
+							const colors = ["#fde7d5", "#d5f7ec", "#e2daf8", "#e1f3fe", "#fae2f2", "#eceff5", "#fdf5d5"];
+
+							if (paginatedJobs.length === 0) {
+								jobContainerWrapper.innerHTML = "<p>No jobs available.</p>";
+								return;
+							}
+
+							paginatedJobs.forEach((job, index) => {
+								let jobContainer = document.createElement("div");
+								jobContainer.classList.add("job-container");
+
+								jobContainer.innerHTML = `
+											<div class="job-card" style="background-color: ${colors[index % colors.length]}">
+												<div class="d-flex justify-content-between align-items-center">
+													<span class="date-badge">
+														${job.postedAt ? new Date(job.postedAt).toLocaleDateString("en-US", {
+									day: "numeric", month: "short", year: "numeric"
+								}) : "N/A"}
+													</span>
+												</div>
+												<h5 class="fw-bold">${job.jobTitle}</h5>
+												<div class="tags">
+													<span>${job.jobType.replace("_", " ")}</span>
+													<span>${job.experienceRequired} Exp</span>
+													<span>${job.workLocation}</span>
+												</div>
+											</div>
+											<div class="job-foot">
+												<div class="foot1"><strong>${job.salaryPackage || "N/A"}</strong></div>
+												<button class="details-btn" data-job-id="${job.jobId}">Details</button>
+											</div>
+										`;
+
+								jobContainerWrapper.appendChild(jobContainer);
+							});
+
+							// Add click event for 'Details' buttons
+							document.querySelectorAll(".details-btn").forEach(button => {
+								button.addEventListener("click", function () {
+									let jobId = this.getAttribute("data-job-id");
+									redirectToJobDetails(jobId);
+								});
+							});
+
+							renderPaginationControls(allJobs.length, page);
+							observeJobCards();
+						}
+
+						function renderPaginationControls(totalItems, currentPage) {
+							const paginationWrapper = document.getElementById("pagination-controls");
+							paginationWrapper.innerHTML = "";
+
+							const totalPages = Math.ceil(totalItems / jobsPerPage);
+
+							// Previous Button
+							const prevBtn = document.createElement("button");
+							prevBtn.innerText = "←";
+							prevBtn.className = "page-btn";
+							prevBtn.disabled = currentPage === 1;
+							prevBtn.addEventListener("click", () => {
+								if (currentPage > 1) {
+									currentPage--;
+									renderJobsPage(currentPage);
+								}
+							});
+							paginationWrapper.appendChild(prevBtn);
+
+							// Page Numbers
+							for (let i = 1; i <= totalPages; i++) {
+								const btn = document.createElement("button");
+								btn.innerText = i;
+								btn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+								btn.addEventListener("click", () => {
+									currentPage = i;
+									renderJobsPage(currentPage);
+								});
+								paginationWrapper.appendChild(btn);
+							}
+
+							// Next Button
+							const nextBtn = document.createElement("button");
+							nextBtn.innerText = "→";
+							nextBtn.className = "page-btn";
+							nextBtn.disabled = currentPage === totalPages;
+							nextBtn.addEventListener("click", () => {
+								if (currentPage < totalPages) {
+									currentPage++;
+									renderJobsPage(currentPage);
+								}
+							});
+							paginationWrapper.appendChild(nextBtn);
+						}
+
+
+
+						document.addEventListener("DOMContentLoaded", () => {
+							fetchAllJobs();
+						});
+
+
+					</script>
+					<script>
+						function redirectToJobDetails(jobId) {
+							window.location.href = `admin_jobdetails.html?job_id=${jobId}`;
+						}
+					</script>
+					<script>
+						function observeJobCards() {
+							const jobCards = document.querySelectorAll(".job-container");
+
+							const observer = new IntersectionObserver(
+								(entries, observer) => {
+									entries.forEach(entry => {
+										if (entry.isIntersecting) {
+											entry.target.classList.add("show");
+											observer.unobserve(entry.target); // Stop observing once it's shown
+										}
+									});
+								},
+								{threshold: 0.2} // Trigger animation when 20% of the element is visible
+							);
+
+							jobCards.forEach(jobCard => observer.observe(jobCard));
+						}
+
+						// ✅ Redirect function
+						function redirectToJobDetails(jobId) {
+							if (jobId) {
+								window.location.href = `admin_jobdetails.html?job_id=${jobId}`;
+							} else {
+								console.error("Job ID is missing");
+							}
+						}
+					</script>
+
+
+
+
+			</main>
+
+
+
+			<footer class="py-4 bg-light mt-auto">
+				<div class="container-fluid px-4">
+					<div class="d-flex align-items-center justify-content-between small">
+						<div class="text-muted">Copyright &copy;SAR-<span style=" color:#FF0000">i</span>NFOTECH 2025
+						</div>
+						<div>
+							Designed By : <a href="https://nexasoftware.com" style=" color:#FF0000">NEXA SOFTWARE</a>
+							<!--<a href="#">Privacy Policy</a>
+																				&middot;
+																				<a href="#">Terms &amp; Conditions</a>-->
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+		crossorigin="anonymous"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+</body>
+<script>
+	/*!
+		* Start Bootstrap - SB Admin v7.0.7 (https://startbootstrap.com/template/sb-admin)
+		* Copyright 2013-2023 Start Bootstrap
+		* Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-sb-admin/blob/master/LICENSE)
+		*/
+	// 
+	// Scripts
+	// 
+
+	window.addEventListener('DOMContentLoaded', event => {
+
+		// Toggle the side navigation
+		const sidebarToggle = document.body.querySelector('#sidebarToggle');
+		if (sidebarToggle) {
+			// Uncomment Below to persist sidebar toggle between refreshes
+			// if (localStorage.getItem('sb|sidebar-toggle') === 'true') {
+			//     document.body.classList.toggle('sb-sidenav-toggled');
+			// }
+			sidebarToggle.addEventListener('click', event => {
+				event.preventDefault();
+				document.body.classList.toggle('sb-sidenav-toggled');
+				localStorage.setItem('sb|sidebar-toggle', document.body.classList.contains('sb-sidenav-toggled'));
+			});
+		}
+
+	});
+
+</script>
+<script>
+	function logoutUser() {
+		localStorage.removeItem("token");
+		window.location.href = "index.html";
+	}
+
+	// 🔹 Redirect to Login if No Token
+	function redirectToLogin() {
+		if (!window.location.pathname.endsWith("index.html")) {
+			window.location.href = "index.html";
+		}
+	}
+
+	document.addEventListener("DOMContentLoaded", function () {
+		// Push an entry into history to detect back navigation
+		history.pushState(null, null, location.href);
+
+		window.addEventListener("popstate", function () {
+			endSession();
+		});
+	});
+
+
+	function endSession() {
+		// 🔹 Clear local storage & session storage
+		localStorage.clear();
+		sessionStorage.clear();
+
+		// 🔹 Clear cookies (if any)
+		document.cookie.split(";").forEach(function (cookie) {
+			document.cookie = cookie.replace(/^ +/, "").replace(/=.*/, "=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/");
+		});
+
+		console.log("Session ended. Redirecting to login...");
+
+		// 🔹 Redirect to login page
+		window.location.href = "index.html";  // Change to your actual login page
+	}
+
+
+
+</script>
+
+
+
+
+</html>
